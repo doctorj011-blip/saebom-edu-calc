@@ -3,4 +3,4 @@ Allow: /
 
 # GitHub Pages 하위 경로로 운영할 때 검색엔진은 호스트 루트의 robots.txt를 먼저 확인합니다.
 # 커스텀 도메인을 연결하면 이 파일이 루트(https://도메인/robots.txt)에서 바로 적용됩니다.
-Sitemap: https://doctorj011-blip.github.io/saebom-edu-calc/sitemap.xml
+Sitemap: https://calc.saebomstudy.com/sitemap.xml
