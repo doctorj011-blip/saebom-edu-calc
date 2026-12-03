@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기말고사 목표점수 역산기 — 중간·수행평가 반영비율로 필요 점수 계산 | 새봄 입시계산기</title>
+<meta name="description" content="중간고사 점수, 수행평가 점수, 반영비율을 입력하면 목표 원점수를 달성하기 위해 기말고사에서 몇 점을 받아야 하는지 역산합니다. 목표 점수별 필요 점수 표와 최대·최소 가능 총점도 함께 확인하세요.">
+<meta name="keywords" content="기말고사 목표점수, 내신 역산, 수행평가 반영비율, 중간고사 반영비율, 필요 점수 계산">
+<link rel="canonical" href="https://doctorj011-blip.github.io/saebom-edu-calc/tools/target-score.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="기말고사 목표점수 역산기 — 중간·수행평가 반영비율로 필요 점수 계산">
+<meta property="og:description" content="목표 원점수를 위해 기말고사에서 받아야 할 점수를 즉시 계산합니다.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<!-- ▼ Google AdSense 로더 : 승인 후 주석 해제
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "기말고사 목표점수 역산기",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "url": "https://doctorj011-blip.github.io/saebom-edu-calc/tools/target-score.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="gpa.html">내신 계산기</a>
+      <a href="suneung-min.html">수능 최저</a>
+      <a href="target-score.html">목표점수 역산</a>
+      <a href="timer.html">D-Day·타이머</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span>기말고사 목표점수 역산기</nav>
+      <h1>기말고사 목표점수 역산기</h1>
+      <p>중간고사와 수행평가로 이미 확보한 점수를 빼면, 목표 총점을 위해 <strong>기말고사에서 받아야 할 최소 점수</strong>가 나옵니다. 남은 시험의 우선순위를 정할 때 유용합니다.</p>
+    </div>
+
+    <div class="calc-layout" style="margin-top:22px">
+      <div>
+        <section class="panel">
+          <h2 class="mt-0">1. 이번 학기 평가 구성</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>평가</th><th class="num" style="width:110px">반영비율(%)</th><th class="num" style="width:120px">득점(100점)</th><th class="num">기여 점수</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>중간고사</td>
+                  <td class="num"><input id="midWeight" type="number" min="0" max="100" step="0.1" value="30"></td>
+                  <td class="num"><input id="midScore" type="number" min="0" max="100" step="0.1" value="78"></td>
+                  <td class="num muted" id="midContrib">-</td>
+                </tr>
+                <tr>
+                  <td>수행평가</td>
+                  <td class="num"><input id="perfWeight" type="number" min="0" max="100" step="0.1" value="40"></td>
+                  <td class="num"><input id="perfScore" type="number" min="0" max="100" step="0.1" value="92"></td>
+                  <td class="num muted" id="perfContrib">-</td>
+                </tr>
+                <tr>
+                  <td>기말고사</td>
+                  <td class="num"><input id="finWeight" type="number" min="0" max="100" step="0.1" value="30"></td>
+                  <td class="num muted">계산 대상</td>
+                  <td class="num muted">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="help" id="weightNote">반영비율 합계: 100%</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="mt-0">2. 목표 설정</h2>
+          <div class="field-row">
+            <div class="field"><label for="targetScore">목표 최종 점수(100점 만점)</label><input id="targetScore" type="number" min="0" max="100" step="0.5" value="90" style="width:150px"></div>
+            <div class="field"><label for="finMax">기말고사 만점</label><input id="finMax" type="number" min="1" max="200" step="1" value="100" style="width:120px"></div>
+          </div>
+          <p class="help">목표 점수는 학교생활기록부의 원점수 기준입니다. 수행평가 만점이 100점이 아니라면, 득점을 100점 만점으로 환산해 입력하세요. (예: 20점 만점에 18점 → 90점)</p>
+        </section>
+      </div>
+
+      <div>
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">기말고사에서 필요한 점수</div>
+          <div class="result-big"><span id="needScore">-</span><span class="unit">점</span></div>
+          <div class="result-sub" id="needSub">입력값을 조정하면 바로 다시 계산됩니다.</div>
+          <div style="margin-top:14px">
+            <div class="kv"><span class="k">이미 확보한 점수</span><span class="v" id="secured">-</span></div>
+            <div class="kv"><span class="k">목표까지 남은 점수</span><span class="v" id="remaining">-</span></div>
+            <div class="kv"><span class="k">기말 1점당 총점 상승</span><span class="v" id="perPoint">-</span></div>
+            <div class="kv"><span class="k">최대 가능 총점</span><span class="v" id="maxPossible">-</span></div>
+            <div class="kv"><span class="k">기말 0점일 때 총점</span><span class="v" id="minPossible">-</span></div>
+          </div>
+        </div>
+
+        <section class="panel" style="margin-top:18px">
+          <h2 class="mt-0" style="font-size:17px">목표별 필요 점수</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>목표 총점</th><th class="num">기말 필요</th><th class="num">가능 여부</th></tr></thead>
+              <tbody id="targetTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="note small">
+          <strong>역산 공식</strong><br>
+          기말 필요 점수 = (목표 총점 − 중간 기여 − 수행 기여) ÷ 기말 반영비율 × 100<br>
+          중간 기여 = 중간 득점 × 중간 반영비율 ÷ 100
+        </div>
+      </div>
+    </div>
+
+    <!-- ▼ 광고 영역 (본문 중단) : 승인 후 주석 해제
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    -->
+
+    <section class="section" style="padding-top:26px">
+      <h2 style="font-size:20px">역산 결과를 실제 전략으로 바꾸는 법</h2>
+      <p>
+        예를 들어 중간고사 30%에 78점, 수행평가 40%에 92점, 기말고사 30%인 과목에서 목표가 90점이라면, 이미 확보한 점수는
+        23.4 + 36.8 = 60.2점입니다. 남은 29.8점을 기말 30%로 채워야 하므로 기말에서 99.3점이 필요합니다. 이 계산이 알려 주는 것은
+        ‘기말을 잘 봐야 한다’는 뻔한 결론이 아니라, <strong>이미 목표 달성이 사실상 불가능한지, 아니면 몇 점 차이로 가능한지</strong>입니다.
+      </p>
+      <p>
+        결과가 100점을 넘으면 그 목표는 이번 학기에 달성할 수 없습니다. 이때는 목표를 낮춰 잡고, 대신 <strong>다른 과목에서 확보할 수 있는
+        점수</strong>를 찾는 편이 효율적입니다. 반대로 필요 점수가 60점대라면 남은 기간을 다른 과목에 배분하는 것이 내신 총량에서 유리합니다.
+      </p>
+      <p>
+        주의할 점은 <strong>원점수와 석차등급의 차이</strong>입니다. 원점수 90점을 받아도 시험이 쉬우면 3등급, 어려우면 1등급이 될 수 있습니다.
+        내신 등급은 상대평가이므로, 이 계산기는 ‘내가 세운 원점수 목표’를 관리하는 도구로 쓰고, 실제 등급 목표는
+        <a href="gpa.html">내신 등급 계산기</a>와 함께 확인하세요. 수행평가 비중이 큰 과목은 수행 점수 1점이 기말 몇 점과 같은지
+        위 표의 ‘기말 1점당 총점 상승’ 값으로 비교해 볼 수 있습니다.
+      </p>
+    </section>
+
+    <div class="related">
+      <h2>함께 보면 좋은 도구·가이드</h2>
+      <ul>
+        <li><a href="gpa.html">내신 등급 평균 계산기 — 학기 성적을 등급으로 환산</a></li>
+        <li><a href="../guides/exam-score-backward.html">중간·기말 반영비율로 목표점수 역산하는 방법</a></li>
+        <li><a href="../guides/exam-time-management.html">시험 2주 전 공부 계획과 시간 배분</a></li>
+        <li><a href="../guides/naesin-grade-calculation.html">내신 등급 계산법 — 이수단위·석차등급·가중평균</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="gpa.html">내신 등급 계산기</a>
+        <a href="suneung-min.html">수능 최저 체커</a>
+        <a href="target-score.html">목표점수 역산기</a>
+        <a href="timer.html">D-Day &amp; 타이머</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="../guides/index.html">전체 가이드</a>
+        <a href="../guides/naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="../guides/suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="../guides/exam-time-management.html">시험 시간 배분</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/target-score.js"></script>
+</body>
+</html>

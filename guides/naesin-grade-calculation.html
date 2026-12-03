@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내신 등급 계산법 — 이수단위·석차등급·가중평균 완전 정리 | 새봄 입시계산기</title>
+<meta name="description" content="내신 등급이 어떻게 산출되는지 석차등급 구간표와 이수단위 가중평균 공식으로 설명합니다. 단순 평균이 틀리는 이유, 반영 교과와 학년별 반영비율, 대학이 내신을 쓰는 네 가지 방식을 정리했습니다.">
+<meta name="keywords" content="내신 등급 계산법, 석차등급, 이수단위, 가중평균, 내신 평균 계산">
+<link rel="canonical" href="https://doctorj011-blip.github.io/saebom-edu-calc/guides/naesin-grade-calculation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="내신 등급 계산법 — 이수단위·석차등급·가중평균 완전 정리">
+<meta property="og:description" content="석차등급 구간표와 이수단위 가중평균 공식으로 내신 계산 원리를 정리합니다.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<!-- ▼ Google AdSense 로더 : 승인 후 주석 해제
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "내신 등급 계산법 — 이수단위·석차등급·가중평균 완전 정리",
+  "inLanguage": "ko-KR",
+  "author": { "@type": "Organization", "name": "새봄 입시계산기" },
+  "publisher": { "@type": "Organization", "name": "새봄 입시계산기" },
+  "mainEntityOfPage": "https://doctorj011-blip.github.io/saebom-edu-calc/guides/naesin-grade-calculation.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="../tools/gpa.html">내신 계산기</a>
+      <a href="../tools/suneung-min.html">수능 최저</a>
+      <a href="../tools/target-score.html">목표점수 역산</a>
+      <a href="../tools/timer.html">D-Day·타이머</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap-narrow" style="padding-top:22px">
+    <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span><a href="index.html">가이드</a><span>›</span>내신 등급 계산법</nav>
+    <h1 style="margin-top:14px;font-size:clamp(23px,3.6vw,30px)">내신 등급 계산법 — 이수단위·석차등급·가중평균 완전 정리</h1>
+    <div class="article-meta">
+      <span class="tag">내신</span>
+      <span>새봄 입시계산기 편집팀</span>
+      <span>읽는 시간 약 7분</span>
+    </div>
+
+    <article class="prose">
+      <div class="toc">
+        <h2>이 글의 순서</h2>
+        <ol>
+          <li><a href="#grade">석차등급은 어떻게 나뉘는가</a></li>
+          <li><a href="#weighted">내신 평균은 ‘단순 평균’이 아니다</a></li>
+          <li><a href="#filter">반영 교과와 학년별 반영비율</a></li>
+          <li><a href="#cases">학생이 가장 자주 틀리는 세 가지</a></li>
+          <li><a href="#college">대학이 내신을 쓰는 네 가지 방식</a></li>
+          <li><a href="#next">5등급제로 바뀌면 무엇이 달라지나</a></li>
+        </ol>
+      </div>
+
+      <p>
+        내신은 크게 두 개의 숫자로 이루어집니다. 과목마다 매겨지는 <strong>석차등급</strong>과, 그 등급에 붙는 <strong>이수단위(과목의 무게)</strong>입니다.
+        대학은 이 둘을 곱해 더하고 나누는 방식으로 학생의 내신을 하나의 숫자로 환산합니다. 그래서 “내 등급 평균이 몇이야?”라는 질문에는
+        정답이 하나로 정해지지 않습니다. 어떤 과목을 넣고, 어떤 단위로 가중하고, 어느 학년에 얼마의 비율을 두느냐에 따라 값이 달라지기 때문입니다.
+      </p>
+
+      <h2 id="grade">1. 석차등급은 어떻게 나뉘는가</h2>
+      <p>
+        석차등급은 같은 과목을 수강한 학생들 사이에서 자신의 <strong>누적 석차 비율</strong>이 어느 구간에 들어가는지로 정해집니다. 예를 들어 100명이 들은 과목에서
+        5등이면 상위 5%이므로 2등급입니다. 재적수가 200명이라면 1등급은 8등까지(상위 4%), 2등급은 30등까지(누적 11%)입니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>등급</th><th>해당 비율</th><th>누적 비율</th></tr></thead>
+          <tbody>
+            <tr><td>1등급</td><td>상위 4%</td><td>4%</td></tr>
+            <tr><td>2등급</td><td>4% 초과 ~ 11%</td><td>11%</td></tr>
+            <tr><td>3등급</td><td>11% 초과 ~ 23%</td><td>23%</td></tr>
+            <tr><td>4등급</td><td>23% 초과 ~ 40%</td><td>40%</td></tr>
+            <tr><td>5등급</td><td>40% 초과 ~ 60%</td><td>60%</td></tr>
+            <tr><td>6등급</td><td>60% 초과 ~ 77%</td><td>77%</td></tr>
+            <tr><td>7등급</td><td>77% 초과 ~ 89%</td><td>89%</td></tr>
+            <tr><td>8등급</td><td>89% 초과 ~ 96%</td><td>96%</td></tr>
+            <tr><td>9등급</td><td>96% 초과 ~ 100%</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        이 표는 2024년까지 고등학교에 입학한 학생에게 적용되는 9등급제 기준입니다. 2025년 고등학교 입학생(2028학년도 대입)부터는 5등급제가 적용되며,
+        구간은 1등급 10%, 2등급 24%, 3등급 32%, 4등급 24%, 5등급 10%로 바뀝니다. 자세한 내용은
+        <a href="2028-five-grade-system.html">2028학년도 내신 5등급제 가이드</a>에서 다룹니다.
+      </p>
+      <p>
+        석차등급이 산출되지 않는 과목도 있습니다. 체육·예술·과학탐구실험·교양 과목과, 진로선택·융합선택 과목 중 성취평가제로 운영되는 과목은
+        A~E 성취도만 기록됩니다. 이 과목들은 내신 등급 평균 계산에서 빠지거나, 대학이 별도 기준으로 환산합니다.
+        (<a href="highschool-credit-system.html">진로선택과목 반영법</a> 참고)
+      </p>
+
+      <h2 id="weighted">2. 내신 평균은 ‘단순 평균’이 아니다</h2>
+      <p>
+        대부분의 대학은 과목별 석차등급을 <strong>이수단위로 가중평균</strong>합니다. 공식은 다음과 같습니다.
+      </p>
+      <blockquote>
+        <p>내신 가중평균 = Σ(이수단위 × 석차등급) ÷ Σ(이수단위)</p>
+      </blockquote>
+      <p>
+        예를 들어 국어 2등급(5단위), 수학 3등급(4단위), 영어 2등급(3단위), 음악 1등급(2단위)을 받았다고 해 봅시다. 단순히 등급을 더해 4로 나누면
+        (2+3+2+1)÷4 = <strong>2.00</strong>이 나옵니다. 그러나 단위로 가중하면 (5×2 + 4×3 + 3×2 + 2×1) ÷ (5+4+3+2) = 30 ÷ 14 ≈ <strong>2.14</strong>입니다.
+        단위가 큰 수학에서 3등급을 받은 것이 단순 평균에서는 드러나지 않았던 것입니다.
+      </p>
+      <p>
+        이 차이는 실제 지원 가능선을 가르기도 합니다. 단위가 큰 국어·수학·영어에서 등급을 지키는 것이 유리한 이유가 여기에 있습니다.
+        반대로 단위가 작은 과목에서 1등급을 여러 개 받아도 평균을 끌어올리는 힘은 제한적입니다. 내신을 관리할 때 “어느 과목에 시간을 더 쓸까”를
+        고민한다면, 그 과목의 등급 하나가 평균을 몇 점 움직이는지부터 계산해 보는 것이 합리적입니다.
+        <a href="../tools/gpa.html">내신 등급 평균 계산기</a>에 과목을 입력하면 이 가중 계산을 자동으로 해 줍니다.
+      </p>
+
+      <h2 id="filter">3. 반영 교과와 학년별 반영비율</h2>
+      <p>
+        대학은 모든 과목을 다 보지 않습니다. 모집요강에 <strong>반영 교과</strong>가 정해져 있습니다. ‘국어·수학·영어·사회·과학’을 반영한다면
+        한국사·기술·가정·제2외국어·한문·예체능은 평균에서 빠집니다. 반영 교과를 어떻게 잡느냐에 따라 같은 학생이 2.4등급이 되기도 하고
+        2.1등급이 되기도 합니다. 그래서 모집요강을 볼 때는 ‘내신 반영 비율’보다 <strong>‘반영 교과’를 먼저 확인</strong>하는 편이 좋습니다.
+      </p>
+      <p>
+        학년별 반영비율도 중요합니다. 1:1:1처럼 세 학년을 동일하게 보는 대학이 있는가 하면, 20:40:40이나 30:30:40처럼 2·3학년의 비중을 높이는
+        대학도 많습니다. 3학년 비중이 큰 전형은 1학년 성적이 낮아도 만회할 여지가 있고, 1학년 비중이 큰 전형은 첫 학기 성적이 오래 영향을 줍니다.
+        어느 쪽이 유리한지는 학생의 학년별 성적 추이에 따라 달라지므로, 두 가지 비율로 각각 계산해 비교해 보는 것이 현실적인 방법입니다.
+      </p>
+      <p>
+        고교학점제가 적용되는 학년에서는 과목의 무게가 ‘단위’ 대신 ‘학점’으로 표기되지만, 과목별 비중을 가중해 평균을 낸다는 원리는 같습니다.
+        학교생활기록부에 표시된 과목별 이수 학점(또는 단위)을 그대로 넣으면 됩니다.
+      </p>
+
+      <h2 id="cases">4. 학생이 가장 자주 틀리는 세 가지</h2>
+      <ol>
+        <li><strong>단순 평균으로 계산한다.</strong> 위에서 본 것처럼 단위 가중을 무시하면 실제와 0.1~0.3등급 차이가 나기 쉽습니다. 지원선이 걸린 구간에서는 이 차이가 결정적입니다.</li>
+        <li><strong>반영 교과를 잘못 넣는다.</strong> 전과목 평균으로 지원 가능선을 가늠하면 실제보다 낮게(불리하게) 나오는 경우가 많습니다. 대학이 국영수만 반영하는데 예체능 1등급을 평균에 넣으면 오히려 유리하게 왜곡되기도 합니다.</li>
+        <li><strong>성취평가 과목을 등급으로 바꿔 넣는다.</strong> 진로선택 과목의 A를 1등급으로 임의 환산해 넣으면 계산이 틀어집니다. 대학이 별도 반영하는 경우에는 모집요강의 환산표를 따라야 합니다.</li>
+      </ol>
+
+      <h2 id="college">5. 대학이 내신을 쓰는 네 가지 방식</h2>
+      <p>
+        모집요강을 읽다 보면 내신 표기가 대학마다 다르게 보입니다. 크게 네 가지로 정리할 수 있습니다.
+      </p>
+      <ul>
+        <li><strong>석차등급 가중평균(가장 일반적):</strong> 이수단위로 가중한 평균 등급을 그대로 쓰거나, 대학별 환산식으로 점수를 매깁니다.</li>
+        <li><strong>석차등급 단순 평균:</strong> 일부 대학·전형은 단위를 무시하고 과목별 등급을 단순 평균합니다. 이 경우 단위가 작은 과목의 1등급도 같은 무게를 갖습니다.</li>
+        <li><strong>성취도 활용:</strong> 진로선택 과목을 A=1, B=2 식으로 환산하거나, A~C만 점수화하고 D·E는 제외하는 방식이 있습니다.</li>
+        <li><strong>정성 평가:</strong> 학생부종합전형에서는 등급 평균보다 과목 선택의 맥락, 이수 과목의 수준, 성적 추이를 함께 읽습니다.</li>
+      </ul>
+      <p>
+        같은 2.0등급이라도 어떤 방식에서는 상위 10%로, 어떤 방식에서는 중위권으로 해석될 수 있습니다. 지원할 전형이 정해졌다면 그 전형의 반영 방식을
+        정확히 확인하고, 우리 계산기의 필터와 반영비율을 그에 맞춰 설정해 보세요.
+      </p>
+
+      <h2 id="next">6. 5등급제로 바뀌면 무엇이 달라지나</h2>
+      <p>
+        2025년 고등학교 입학생부터는 5등급제가 적용됩니다. 1등급 구간이 상위 4%에서 10%로 넓어지면서 같은 ‘1등급’의 희소성이 낮아지고,
+        대학들은 등급 평균 외에 성취도(A~E), 이수 과목, 세부능력 및 특기사항을 함께 보게 될 가능성이 커집니다. 등급 간 간격이 1점씩인 것은 같지만
+        구간이 넓어져 변별력이 낮아지므로, 대학별 환산 방식이 더 중요해집니다.
+      </p>
+      <p>
+        지금 고등학교에 다니는 학생이라면 자신이 어느 제도에 해당하는지부터 확인해야 합니다. 2024년 이전 입학생은 9등급제, 2025년 이후 입학생은
+        5등급제입니다. 제도가 다른 학생의 내신을 같은 잣대로 비교하면 안 됩니다.
+      </p>
+
+      <div class="note">
+        <strong>정리:</strong> 내신 계산의 핵심은 ① 석차등급 구간을 이해하고, ② 이수단위로 가중하며, ③ 반영 교과와 학년 비율을 모집요강에 맞추는 것입니다.
+        세 가지를 갖추면 성적표만 보고도 지원 가능성을 훨씬 정확하게 가늠할 수 있습니다.
+      </div>
+    </article>
+
+    <div class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <ul>
+        <li><a href="../tools/gpa.html">내신 등급 평균 계산기 — 내 성적을 직접 넣어 계산해 보기</a></li>
+        <li><a href="2028-five-grade-system.html">2028학년도 대입 내신 5등급제, 9등급제와 무엇이 달라지나</a></li>
+        <li><a href="highschool-credit-system.html">고교학점제 진로선택과목, 내신 반영은 어떻게 하나</a></li>
+        <li><a href="jonghap-vs-gyogwa.html">학생부종합 vs 교과전형 — 내신을 다르게 보는 두 가지 눈</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="../tools/gpa.html">내신 등급 계산기</a>
+        <a href="../tools/suneung-min.html">수능 최저 체커</a>
+        <a href="../tools/target-score.html">목표점수 역산기</a>
+        <a href="../tools/timer.html">D-Day &amp; 타이머</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="index.html">전체 가이드</a>
+        <a href="naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="exam-time-management.html">시험 시간 배분</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

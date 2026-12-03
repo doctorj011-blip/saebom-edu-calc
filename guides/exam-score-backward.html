@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중간·기말 반영비율로 목표점수 역산하는 방법 | 새봄 입시계산기</title>
+<meta name="description" content="지필고사와 수행평가 반영비율로 목표 원점수를 달성하기 위해 기말고사에서 필요한 점수를 계산하는 공식과 예시, 수행평가 관리 전략을 정리했습니다.">
+<meta name="keywords" content="내신 역산, 기말고사 필요 점수, 수행평가 반영비율, 목표점수 계산, 내신 산출">
+<link rel="canonical" href="https://doctorj011-blip.github.io/saebom-edu-calc/guides/exam-score-backward.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="중간·기말 반영비율로 목표점수 역산하는 방법">
+<meta property="og:description" content="목표 원점수를 위한 기말고사 필요 점수 계산법과 수행평가 전략.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<!-- ▼ Google AdSense 로더 : 승인 후 주석 해제
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "중간·기말 반영비율로 목표점수 역산하는 방법",
+  "inLanguage": "ko-KR",
+  "author": { "@type": "Organization", "name": "새봄 입시계산기" },
+  "publisher": { "@type": "Organization", "name": "새봄 입시계산기" },
+  "mainEntityOfPage": "https://doctorj011-blip.github.io/saebom-edu-calc/guides/exam-score-backward.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="../tools/gpa.html">내신 계산기</a>
+      <a href="../tools/suneung-min.html">수능 최저</a>
+      <a href="../tools/target-score.html">목표점수 역산</a>
+      <a href="../tools/timer.html">D-Day·타이머</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap-narrow" style="padding-top:22px">
+    <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span><a href="index.html">가이드</a><span>›</span>목표점수 역산</nav>
+    <h1 style="margin-top:14px;font-size:clamp(23px,3.6vw,30px)">중간·기말 반영비율로 목표점수 역산하는 방법</h1>
+    <div class="article-meta">
+      <span class="tag">내신</span>
+      <span>새봄 입시계산기 편집팀</span>
+      <span>읽는 시간 약 6분</span>
+    </div>
+
+    <article class="prose">
+      <div class="toc">
+        <h2>이 글의 순서</h2>
+        <ol>
+          <li><a href="#structure">내신 원점수는 어떻게 계산되나</a></li>
+          <li><a href="#formula">역산 공식</a></li>
+          <li><a href="#example">예시로 계산해 보기</a></li>
+          <li><a href="#perf">수행평가가 클 때 전략</a></li>
+          <li><a href="#limit">원점수와 등급은 다르다</a></li>
+        </ol>
+      </div>
+
+      <p>
+        중간고사가 끝나면 성적표를 받고 한숨을 쉬는 학생이 많습니다. 그러나 중간고사 점수만으로 학기 최종 성적이 결정되지 않습니다.
+        수행평가와 기말고사가 남아 있기 때문입니다. 남은 평가에서 몇 점을 받아야 목표에 도달하는지 미리 계산해 두면, 남은 기간의 학습량을
+        과목별로 배분할 수 있습니다. 이것이 ‘역산’입니다.
+      </p>
+
+      <h2 id="structure">1. 내신 원점수는 어떻게 계산되나</h2>
+      <p>
+        학교별로 차이는 있지만, 한 과목의 학기 성적은 보통 지필고사(중간·기말)와 수행평가를 정해진 비율로 합산해 산출합니다. 예를 들어
+        중간고사 30%, 기말고사 30%, 수행평가 40%라면, 각 평가에서 얻은 점수에 비율을 곱해 더한 값이 100점 만점의 학기 점수가 됩니다.
+      </p>
+      <blockquote>
+        <p>학기 점수 = (중간 득점 × 중간 비율) + (기말 득점 × 기말 비율) + (수행 득점 × 수행 비율)</p>
+      </blockquote>
+      <p>
+        여기서 중요한 것은 비율의 합이 100%가 되어야 한다는 점입니다. 학교마다, 과목마다, 심지어 같은 학교에서도 교과군에 따라 비율이 다를 수 있으므로
+        과목별 평가계획서를 확인해야 합니다.
+      </p>
+
+      <h2 id="formula">2. 역산 공식</h2>
+      <p>
+        목표 학기 점수를 정하면, 기말고사에서 필요한 점수는 다음과 같이 계산됩니다.
+      </p>
+      <blockquote>
+        <p>기말 필요 점수 = (목표 점수 − 이미 확보한 점수) ÷ 기말 반영비율 × 100</p>
+        <p>이미 확보한 점수 = 중간 득점 × 중간 비율 ÷ 100 + 수행 득점 × 수행 비율 ÷ 100</p>
+      </blockquote>
+      <p>
+        계산 결과가 100을 넘으면 그 목표는 이번 학기에 달성할 수 없습니다. 0보다 작으면 기말고사에서 0점을 받아도 목표를 넘는다는 뜻입니다.
+        이 두 경우를 구분하는 것만으로도 남은 기간의 전략이 달라집니다.
+      </p>
+
+      <h2 id="example">3. 예시로 계산해 보기</h2>
+      <p>
+        중간고사 30%에 78점, 수행평가 40%에 92점, 기말고사 30%인 과목에서 목표가 90점이라고 해 봅시다.
+      </p>
+      <ul>
+        <li>중간 기여: 78 × 0.30 = 23.4점</li>
+        <li>수행 기여: 92 × 0.40 = 36.8점</li>
+        <li>확보 점수: 60.2점</li>
+        <li>목표까지 필요: 90 − 60.2 = 29.8점</li>
+        <li>기말 필요 점수: 29.8 ÷ 0.30 = 99.33점</li>
+      </ul>
+      <p>
+        이 경우 90점 목표는 사실상 불가능합니다. 기말에서 100점을 받아도 총점은 90.2점이므로 가능성이 있지만, 현실적으로는 목표를 85점으로
+        낮추고(필요 점수 82.7점) 남은 시간을 다른 과목에 쓰는 편이 낫습니다. <a href="../tools/target-score.html">목표점수 역산기</a>에 값을 넣으면
+        목표별 필요 점수를 표로 한 번에 보여 줍니다.
+      </p>
+
+      <h2 id="perf">4. 수행평가가 클 때 전략</h2>
+      <p>
+        최근에는 수행평가 비중이 40~50%에 이르는 과목이 많습니다. 수행평가가 클수록 지필고사 한 번의 실수가 최종 점수에 미치는 영향이 줄어듭니다.
+        반대로 수행평가를 놓치면 기말고사로 만회하기 어렵습니다.
+      </p>
+      <ul>
+        <li><strong>수행평가 일정을 먼저 확인하세요.</strong> 평가계획서에 제출 기한과 평가 요소가 나와 있습니다. 마감일을 놓치는 것만으로 큰 손실이 생깁니다.</li>
+        <li><strong>평가 요소별 배점을 보세요.</strong> ‘탐구 보고서 20점’처럼 세부 배점이 있으면, 어느 요소에서 감점되었는지 확인해 다음 수행에 반영합니다.</li>
+        <li><strong>수행 1점의 가치를 계산하세요.</strong> 수행 비율이 40%라면 수행 1점은 총점 0.4점입니다. 기말 1점(30% 기준 0.3점)보다 큽니다.</li>
+        <li><strong>피드백을 요청하세요.</strong> 감점 사유를 알면 같은 유형의 수행에서 반복 실수를 줄일 수 있습니다.</li>
+      </ul>
+
+      <h2 id="limit">5. 원점수와 등급은 다르다</h2>
+      <p>
+        역산으로 계산하는 것은 <strong>원점수</strong>입니다. 실제 내신 등급은 같은 과목을 수강한 학생들 사이의 상대적 위치로 결정됩니다.
+        원점수 90점을 받아도 시험이 쉬우면 3등급, 어려우면 1등급이 될 수 있습니다. 따라서 역산 결과는 ‘내가 세운 원점수 목표’를 관리하는 도구로 쓰고,
+        실제 등급 목표는 <a href="../tools/gpa.html">내신 등급 계산기</a>로 학기별 등급을 추적해 확인하는 것이 좋습니다.
+      </p>
+      <p>
+        또 하나 주의할 점은, 대학이 보는 내신은 학기별 원점수가 아니라 과목별 석차등급의 가중평균이라는 것입니다. 원점수를 잘 받아 등급을 확보하면
+        그 등급이 이수단위와 함께 평균에 반영됩니다. 결국 역산의 목적은 ‘이번 학기에 몇 점을 받아야 등급이 유지되는가’를 미리 아는 데 있습니다.
+      </p>
+
+      <div class="note">
+        <strong>정리:</strong> 기말 필요 점수 = (목표 − 확보 점수) ÷ 기말 비율 × 100. 100점을 넘으면 목표를 조정하고, 여유가 있으면
+        다른 과목에 시간을 배분하세요. 수행평가 비중이 클수록 수행 관리가 먼저입니다.
+      </div>
+    </article>
+
+    <div class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <ul>
+        <li><a href="../tools/target-score.html">기말고사 목표점수 역산기</a></li>
+        <li><a href="naesin-grade-calculation.html">내신 등급 계산법 — 이수단위·석차등급·가중평균</a></li>
+        <li><a href="exam-time-management.html">시험 2주 전 공부 계획과 시간 배분</a></li>
+        <li><a href="../tools/gpa.html">내신 등급 평균 계산기</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="../tools/gpa.html">내신 등급 계산기</a>
+        <a href="../tools/suneung-min.html">수능 최저 체커</a>
+        <a href="../tools/target-score.html">목표점수 역산기</a>
+        <a href="../tools/timer.html">D-Day &amp; 타이머</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="index.html">전체 가이드</a>
+        <a href="naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="exam-time-management.html">시험 시간 배분</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

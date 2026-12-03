@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>백분위 vs 표준점수 vs 등급 — 수능 성적표 읽는 법 | 새봄 입시계산기</title>
+<meta name="description" content="수능 성적표에 함께 적히는 표준점수, 백분위, 등급이 각각 무엇을 뜻하는지, 왜 세 숫자의 순위가 다를 수 있는지, 대학이 어느 지표를 쓰는지 정리했습니다.">
+<meta name="keywords" content="수능 표준점수, 수능 백분위, 수능 등급, 성적표 읽는 법, 변환표준점수">
+<link rel="canonical" href="https://doctorj011-blip.github.io/saebom-edu-calc/guides/percentile-vs-standard-score.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="백분위 vs 표준점수 vs 등급 — 수능 성적표 읽는 법">
+<meta property="og:description" content="세 지표의 정의와 차이, 대입에서 쓰이는 자리를 설명합니다.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<!-- ▼ Google AdSense 로더 : 승인 후 주석 해제
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "백분위 vs 표준점수 vs 등급 — 수능 성적표 읽는 법",
+  "inLanguage": "ko-KR",
+  "author": { "@type": "Organization", "name": "새봄 입시계산기" },
+  "publisher": { "@type": "Organization", "name": "새봄 입시계산기" },
+  "mainEntityOfPage": "https://doctorj011-blip.github.io/saebom-edu-calc/guides/percentile-vs-standard-score.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="../tools/gpa.html">내신 계산기</a>
+      <a href="../tools/suneung-min.html">수능 최저</a>
+      <a href="../tools/target-score.html">목표점수 역산</a>
+      <a href="../tools/timer.html">D-Day·타이머</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap-narrow" style="padding-top:22px">
+    <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span><a href="index.html">가이드</a><span>›</span>백분위와 표준점수</nav>
+    <h1 style="margin-top:14px;font-size:clamp(23px,3.6vw,30px)">백분위 vs 표준점수 vs 등급 — 수능 성적표 읽는 법</h1>
+    <div class="article-meta">
+      <span class="tag">수능</span>
+      <span>새봄 입시계산기 편집팀</span>
+      <span>읽는 시간 약 8분</span>
+    </div>
+
+    <article class="prose">
+      <div class="toc">
+        <h2>이 글의 순서</h2>
+        <ol>
+          <li><a href="#why">왜 숫자가 세 개나 있을까</a></li>
+          <li><a href="#std">표준점수 — 난이도를 보정한 점수</a></li>
+          <li><a href="#pct">백분위 — 전체에서의 위치</a></li>
+          <li><a href="#grade">등급 — 구간으로 나눈 표시</a></li>
+          <li><a href="#diff">같은 성적인데 순위가 다르다</a></li>
+          <li><a href="#use">대학은 어느 지표를 쓰나</a></li>
+        </ol>
+      </div>
+
+      <p>
+        수능 성적표를 처음 보면 영역마다 표준점수, 백분위, 등급이라는 세 개의 숫자가 나란히 적혀 있어 혼란스럽습니다. 세 숫자는 모두 ‘잘 봤는지’를
+        말해 주지만, 서로 다른 방식으로 계산되기 때문에 같은 성적에서도 순위가 조금씩 달라집니다. 이 차이를 이해하면 모의평가 성적표를 읽고
+        지원 전략을 세우는 일이 훨씬 수월해집니다.
+      </p>
+
+      <h2 id="why">1. 왜 숫자가 세 개나 있을까</h2>
+      <p>
+        수능은 매년 난이도가 달라지고, 응시생 집단도 달라집니다. 어려운 해에 85점을 받은 것과 쉬운 해에 85점을 받은 것은 같은 실력이 아닙니다.
+        원점수만으로는 이런 차이를 비교할 수 없기 때문에, 수능은 원점수를 <strong>표준점수</strong>로 바꾸고, 그 표준점수가 전체에서 어느 위치인지를
+        <strong>백분위</strong>로 보여 주며, 다시 일정 구간으로 나눈 <strong>등급</strong>을 부여합니다. 세 지표는 같은 성적을 서로 다른 각도에서
+        비추는 셈입니다.
+      </p>
+
+      <h2 id="std">2. 표준점수 — 난이도를 보정한 점수</h2>
+      <p>
+        표준점수는 원점수가 평균에서 얼마나 떨어져 있는지를 표준편차로 나눈 값(표준화 점수)을 일정한 척도로 옮긴 것입니다. 국어·수학·탐구 영역에서는
+        대체로 다음 형태의 식이 쓰입니다.
+      </p>
+      <blockquote>
+        <p>표준점수 = 100 + 20 × (원점수 − 평균) ÷ 표준편차</p>
+      </blockquote>
+      <p>
+        예를 들어 어떤 영역의 평균이 60점, 표준편차가 20점일 때 85점을 받았다면 표준점수는 100 + 20 × (85−60)÷20 = <strong>125점</strong>입니다.
+        같은 85점이라도 평균이 70점, 표준편차가 15점인 영역에서는 100 + 20 × 15÷15 = <strong>120점</strong>이 됩니다. 원점수는 같지만 표준점수는
+        다릅니다. 시험이 어려워 평균이 낮을수록, 같은 원점수가 더 높은 표준점수로 바뀌는 구조입니다.
+      </p>
+      <p>
+        표준점수는 시험의 난이도와 응시 집단의 수준을 반영하므로, 해가 달라도 비교할 수 있는 지표로 쓰입니다. 다만 영역마다 만점 기준과 분포가 달라
+        영역 간 절대 비교는 조심해야 합니다. 수학 표준점수 140점과 국어 표준점수 140점은 같은 ‘135점’이 아닙니다.
+      </p>
+
+      <h2 id="pct">3. 백분위 — 전체에서의 위치</h2>
+      <p>
+        백분위는 내 점수보다 낮은 점수를 받은 수험생이 전체의 몇 %인지를 나타냅니다. 백분위 96이면 나보다 낮은 학생이 96%라는 뜻이고,
+        대략 상위 4%에 해당합니다. 표준점수보다 직관적이어서 “전체에서 몇 등 수준인가”를 가늠하기 좋습니다.
+      </p>
+      <p>
+        다만 백분위는 <strong>구간이 뭉쳐 있는 곳에서 잘 변하지 않습니다</strong>. 응시생이 밀집한 구간에서는 원점수 1~2점 차이가 백분위 1~2 차이로
+        나타나지만, 인원이 적은 최상위 구간에서는 점수 몇 점 차이가 백분위 5~6 차이를 만들기도 합니다. 그래서 상위권에서는 백분위 한 자리가
+        생각보다 큰 의미를 갖습니다.
+      </p>
+
+      <h2 id="grade">4. 등급 — 구간으로 나눈 표시</h2>
+      <p>
+        등급은 표준점수(또는 백분위)를 기준으로 응시생을 9개 구간으로 나눈 것입니다. 국어·수학·탐구는 상대평가로 1등급 4%, 2등급 11%(누적),
+        3등급 23%, 4등급 40%, 5등급 60%, 6등급 77%, 7등급 89%, 8등급 96%, 9등급 100% 구간에 배치됩니다. 영어와 한국사는 절대평가로
+        원점수 기준 성취 수준에 따라 1~9등급이 매겨지며, 표준점수와 백분위는 제공되지 않습니다.
+      </p>
+      <p>
+        등급은 이해하기 쉽지만 정보가 거칠어집니다. 같은 2등급 안에도 백분위 89와 96이 함께 있을 수 있습니다. 수시 최저학력기준처럼
+        ‘등급 합’을 요구하는 기준에서는 등급이 편리하지만, 정시처럼 점수로 줄을 세우는 전형에서는 표준점수나 백분위가 더 정밀한 지표입니다.
+      </p>
+
+      <h2 id="diff">5. 같은 성적인데 순위가 다르다</h2>
+      <p>
+        표준점수와 백분위의 순위가 어긋나는 이유는 분포의 모양 때문입니다. 표준점수는 평균과 표준편차만으로 계산되므로 분포가 한쪽으로 치우쳐 있으면
+        실제 위치와 차이가 생깁니다. 또한 탐구 영역은 과목별로 응시 집단이 달라, 표준점수 합이 같아도 백분위 합은 달라질 수 있습니다.
+      </p>
+      <p>
+        정시에서 탐구를 반영할 때 대학이 <strong>변환표준점수</strong>를 쓰는 것도 이 때문입니다. 과목별 표준점수를 그대로 더하면 유불리가 생기므로,
+        대학이 자체 변환표로 과목 간 차이를 보정합니다. 2028학년도 통합형 수능에서는 탐구 선택 구조가 바뀌지만, 대학의 환산 방식은 모집요강으로
+        확정되므로 지원 전에 확인해야 합니다.
+      </p>
+
+      <h2 id="use">6. 대학은 어느 지표를 쓰나</h2>
+      <ul>
+        <li><strong>정시:</strong> 대학별로 ‘표준점수 합’, ‘백분위 합’, ‘표준점수+백분위 혼합’ 중 하나를 선택합니다. 영어는 대개 등급별 감점, 한국사는 응시 여부나 가산점으로 처리합니다.</li>
+        <li><strong>수시:</strong> 최저학력기준에서 등급 합을 쓰는 경우가 많습니다. 영어·한국사는 별도 요건으로 처리하는 대학이 많습니다.</li>
+        <li><strong>탐구:</strong> 변환표준점수를 쓰거나, 상위 1~2과목만 반영하거나, 과목별 가중치를 두는 방식이 있습니다.</li>
+      </ul>
+      <p>
+        결국 “내 수능 성적이 어느 정도인가”는 <strong>어떤 전형에 지원하느냐</strong>에 따라 달라집니다. 같은 성적이라도 표준점수를 쓰는 대학에서는
+        유리하고 백분위를 쓰는 대학에서는 불리할 수 있습니다. 성적표를 볼 때는 세 숫자를 함께 보고, 지원할 대학의 지표를 확인한 뒤 비교하는 습관이
+        필요합니다.
+      </p>
+
+      <div class="note">
+        <strong>정리:</strong> 표준점수는 ‘난이도를 보정한 점수’, 백분위는 ‘전체에서의 위치’, 등급은 ‘구간 표시’입니다.
+        수시 최저 기준은 등급으로, 정시는 표준점수·백분위로 판단하는 경우가 많으니, 두 관점을 모두 준비해 두세요.
+      </div>
+    </article>
+
+    <div class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <ul>
+        <li><a href="suneung-minimum-sum.html">수시 수능 최저학력기준 ‘합’ 계산법</a></li>
+        <li><a href="mock-exam-utilization.html">6월·9월 모의평가 100% 활용법</a></li>
+        <li><a href="../tools/suneung-min.html">수능 최저학력기준 계산기</a></li>
+        <li><a href="exam-time-management.html">수능 국어 80분·수학 100분, 시간 배분 전략</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="../tools/gpa.html">내신 등급 계산기</a>
+        <a href="../tools/suneung-min.html">수능 최저 체커</a>
+        <a href="../tools/target-score.html">목표점수 역산기</a>
+        <a href="../tools/timer.html">D-Day &amp; 타이머</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="index.html">전체 가이드</a>
+        <a href="naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="exam-time-management.html">시험 시간 배분</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

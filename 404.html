@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없습니다 — 새봄 입시계산기</title>
+<meta name="robots" content="noindex, follow">
+<style>
+  body{margin:0;background:#f7f9fc;color:#1f2937;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.7;word-break:keep-all}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid #e2e8f0;background:#fff}
+  .hd{display:flex;align-items:center;gap:9px;min-height:64px}
+  .mark{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#1d4ed8,#3b82f6);color:#fff;font-weight:800;font-size:12px}
+  .brand{font-weight:800;font-size:17px;color:#0b2545}
+  .brand small{display:block;font-size:10.5px;font-weight:600;color:#64748b}
+  main{padding:60px 0 40px;text-align:center}
+  h1{font-size:26px;color:#0b2545;margin:12px 0 8px}
+  p{color:#64748b;margin:0 0 10px}
+  .emoji{font-size:56px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:28px 0;text-align:left}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;display:block}
+  .card:hover{border-color:#bfdbfe;background:#f8fbff}
+  .card b{display:block;color:#0b2545;font-size:15.5px;margin-bottom:2px}
+  .card span{font-size:13.5px;color:#64748b}
+  .btn{display:inline-block;border:1px solid #cbd5e1;background:#fff;color:#0b2545;border-radius:10px;padding:10px 20px;font-weight:700;text-decoration:none;font-size:15px}
+  footer{border-top:1px solid #e2e8f0;margin-top:30px;padding:20px 0;font-size:12.5px;color:#8698b3;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <span class="mark">새봄</span>
+    <span class="brand">입시계산기<small>수능·내신 유틸 허브</small></span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="emoji" aria-hidden="true">🔍</div>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소가 바뀌었거나 삭제된 페이지입니다. 아래에서 원하는 도구로 이동해 주세요.</p>
+    <div class="grid">
+      <a class="card" data-path="tools/gpa.html" href="#"><b>내신 등급 계산기</b><span>이수단위 가중평균 내신 계산</span></a>
+      <a class="card" data-path="tools/suneung-min.html" href="#"><b>수능 최저 체커</b><span>3합 6, 2합 4 충족 판정</span></a>
+      <a class="card" data-path="tools/target-score.html" href="#"><b>목표점수 역산기</b><span>기말고사 필요 점수 계산</span></a>
+      <a class="card" data-path="tools/timer.html" href="#"><b>D-Day &amp; 타이머</b><span>수능 날짜와 교시별 타이머</span></a>
+    </div>
+    <a class="btn" data-path="" href="#">홈으로 돌아가기</a>
+  </div>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 새봄 입시계산기.</span>
+  <span>문의: contact@saebomstudy.com</span>
+</footer>
+
+<script>
+(function () {
+  // 저장소 하위 경로(/saebom-edu-calc/)와 커스텀 도메인 모두에서 동작하도록 기준 경로를 계산합니다.
+  var p = location.pathname;
+  var m = p.match(/^(.*?\/saebom-edu-calc\/)/);
+  var base = m ? m[1] : "/";
+  document.querySelectorAll("[data-path]").forEach(function (a) {
+    a.setAttribute("href", base + a.getAttribute("data-path"));
+  });
+})();
+</script>
+</body>
+</html>

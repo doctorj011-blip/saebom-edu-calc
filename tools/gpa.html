@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내신 등급 평균 계산기 — 이수단위 가중평균·학년 반영비율 | 새봄 입시계산기</title>
+<meta name="description" content="과목별 석차등급과 이수단위를 입력하면 내신 등급 평균을 가중평균으로 계산합니다. 국영수·국영수사과 필터, 학년별 반영비율(1:1:1, 20:40:40, 30:30:40), 학기별 평균까지 한 번에 확인하세요.">
+<meta name="keywords" content="내신 계산기, 내신 등급 계산기, 내신 평균 계산, 이수단위 가중평균, 학년별 반영비율">
+<link rel="canonical" href="https://doctorj011-blip.github.io/saebom-edu-calc/tools/gpa.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내신 등급 평균 계산기 — 이수단위 가중평균·학년 반영비율">
+<meta property="og:description" content="과목별 석차등급과 이수단위로 내신 가중평균을 계산합니다. 국영수 필터와 학년별 반영비율 지원.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<!-- ▼ Google AdSense 로더 : 승인 후 주석 해제
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "내신 등급 평균 계산기",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "url": "https://doctorj011-blip.github.io/saebom-edu-calc/tools/gpa.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="gpa.html">내신 계산기</a>
+      <a href="suneung-min.html">수능 최저</a>
+      <a href="target-score.html">목표점수 역산</a>
+      <a href="timer.html">D-Day·타이머</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span>내신 등급 계산기</nav>
+      <h1>내신 등급 평균 계산기</h1>
+      <p>과목별 <strong>석차등급</strong>과 <strong>이수단위</strong>를 입력하면 대학이 실제로 쓰는 <strong>이수단위 가중평균</strong>으로 내신을 계산합니다. 국영수·국영수사과 필터와 학년별 반영비율도 지원합니다.</p>
+    </div>
+
+    <!-- ▼ 광고 영역 (본문 상단) : 승인 후 주석 해제
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    -->
+
+    <div class="calc-layout" style="margin-top:22px">
+      <div>
+        <section class="panel">
+          <h2 class="mt-0">1. 과목별 성적 입력</h2>
+          <div class="toolbar">
+            <button class="btn btn-sm btn-primary" id="addRow" type="button">+ 과목 추가</button>
+            <button class="btn btn-sm btn-ghost" id="fillSample" type="button">예시로 채우기</button>
+            <button class="btn btn-sm btn-danger-ghost" id="clearAll" type="button">전체 삭제</button>
+            <span class="spacer"></span>
+            <span class="small muted" id="rowCount">0과목</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="gpaTable">
+              <thead>
+                <tr>
+                  <th style="width:62px">학년</th>
+                  <th style="width:74px">학기</th>
+                  <th style="width:92px">교과</th>
+                  <th>과목명</th>
+                  <th style="width:72px">단위수</th>
+                  <th style="width:72px">등급</th>
+                  <th style="width:40px"><span class="hide">삭제</span></th>
+                </tr>
+              </thead>
+              <tbody id="gpaBody"></tbody>
+            </table>
+          </div>
+          <p class="help">· 단위수는 교육과정의 이수단위(보통 2~8단위)를 적습니다. 1단위 과목도 그대로 입력하세요.<br>
+            · 등급은 과목별 <strong>석차등급(1~9등급)</strong>입니다. 성취평가제 과목(진로선택·교양)은 석차등급이 없어 이 계산기에서 제외해야 합니다.<br>
+            · 교과는 국영수/국영수사과 필터 계산에만 쓰입니다. ‘기타’는 전과목 계산에만 포함됩니다.</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="mt-0">2. 계산 조건</h2>
+          <div class="field" style="margin-bottom:16px">
+            <span class="field-label">반영 교과 필터</span>
+            <div class="chips" id="filterChips">
+              <button class="chip active" data-filter="all" type="button">전과목</button>
+              <button class="chip" data-filter="kme" type="button">국영수</button>
+              <button class="chip" data-filter="kmes" type="button">국영수사과</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">학년별 반영비율</span>
+            <div class="field-row">
+              <select id="ratioPreset" style="min-width:200px">
+                <option value="1:1:1">1 : 1 : 1 (동일 반영)</option>
+                <option value="20:40:40">20 : 40 : 40 (3학년 확대)</option>
+                <option value="30:30:40">30 : 30 : 40</option>
+                <option value="1:1:2">1 : 1 : 2</option>
+                <option value="25:35:40">25 : 35 : 40</option>
+                <option value="custom">직접 입력</option>
+              </select>
+              <div id="customRatio" class="field-row hide">
+                <div class="field"><label for="r1">1학년</label><input id="r1" type="number" min="0" step="1" value="1" style="width:80px"></div>
+                <div class="field"><label for="r2">2학년</label><input id="r2" type="number" min="0" step="1" value="1" style="width:80px"></div>
+                <div class="field"><label for="r3">3학년</label><input id="r3" type="number" min="0" step="1" value="1" style="width:80px"></div>
+              </div>
+            </div>
+            <p class="help">대학마다 학년별 반영비율이 다릅니다. 모집요강의 ‘학년별 반영비율’을 확인해 선택하세요. 데이터가 없는 학년은 자동으로 제외하고 남은 학년 비율로 다시 계산합니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <div class="result-card" id="resultCard" aria-live="polite">
+          <div class="result-label">이수단위 가중평균 내신</div>
+          <div class="result-big"><span id="gpaValue">-</span><span class="unit">등급</span></div>
+          <div class="result-sub" id="gpaSub">과목을 입력하면 자동으로 계산됩니다.</div>
+          <div style="margin-top:14px">
+            <div class="kv"><span class="k">반영 과목 수</span><span class="v" id="subjectCount">0과목</span></div>
+            <div class="kv"><span class="k">반영 이수단위 합</span><span class="v" id="unitSum">0단위</span></div>
+            <div class="kv"><span class="k">단순 평균(참고)</span><span class="v" id="simpleAvg">-</span></div>
+            <div class="kv"><span class="k">절사 표기(소수 둘째)</span><span class="v" id="truncValue">-</span></div>
+          </div>
+        </div>
+
+        <section class="panel" style="margin-top:18px">
+          <h2 class="mt-0" style="font-size:17px">학년·학기별 평균</h2>
+          <div class="table-wrap">
+            <table class="data-table" id="breakdown">
+              <thead><tr><th>구분</th><th class="num">과목</th><th class="num">단위</th><th class="num">평균</th></tr></thead>
+              <tbody id="breakdownBody"><tr><td colspan="4" class="muted small">데이터 없음</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="note small" style="margin-top:16px">
+          <strong>계산식</strong><br>
+          가중평균 = Σ(단위수 × 등급) ÷ Σ(단위수)<br>
+          학년 반영 시 = Σ(학년 비율 × 학년 가중평균) ÷ Σ(비율)
+        </div>
+      </div>
+    </div>
+
+    <!-- ▼ 광고 영역 (본문 중단) : 승인 후 주석 해제
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    -->
+
+    <section class="section" style="padding-top:26px">
+      <h2 style="font-size:20px">내신 계산, 어디서 실수하기 쉬울까</h2>
+      <p>
+        가장 흔한 오류는 <strong>과목 등급을 단순 평균</strong>하는 것입니다. 국어 2등급(5단위)과 음악 1등급(2단위)을 (2+1)÷2 = 1.5로 계산하면
+        실제보다 좋게 나옵니다. 대학은 이수단위를 가중해 (5×2 + 2×1)÷7 ≈ 1.71로 봅니다. 단위수가 큰 과목에서 등급을 지키는 것이
+        유리한 이유입니다.
+      </p>
+      <p>
+        두 번째는 <strong>반영 교과를 잘못 잡는</strong> 경우입니다. 같은 학생이라도 전과목 기준 2.4등급, 국영수 기준 2.1등급처럼 값이 달라집니다.
+        대학이 ‘국어·수학·영어·사회·과학 교과’를 반영한다면 예체능·기술·가정·제2외국어는 빠집니다. 우리 계산기에서 필터를 바꿔 두 값을
+        모두 확인해 두면, 지원 가능한 전형을 가늠하기가 훨씬 쉬워집니다.
+      </p>
+      <p>
+        세 번째는 <strong>학년별 반영비율</strong>을 무시하는 것입니다. 20:40:40처럼 2·3학년 비중이 큰 대학에서는 1학년 성적이 낮아도
+        회복할 여지가 있고, 반대로 1학년 비중이 큰 대학에서는 첫 학기 성적이 오래 발목을 잡습니다.
+        <a href="../guides/naesin-grade-calculation.html">내신 등급 계산법 가이드</a>에서 등급 구간과 산출 원리를 더 자세히 다룹니다.
+      </p>
+    </section>
+
+    <div class="related">
+      <h2>함께 보면 좋은 도구·가이드</h2>
+      <ul>
+        <li><a href="target-score.html">기말고사 목표점수 역산기 — 이번 학기 내신을 올리는 가장 직접적인 계산</a></li>
+        <li><a href="../guides/naesin-grade-calculation.html">내신 등급 계산법 — 이수단위·석차등급·가중평균 완전 정리</a></li>
+        <li><a href="../guides/2028-five-grade-system.html">2028학년도 대입 내신 5등급제, 9등급제와 무엇이 달라지나</a></li>
+        <li><a href="../guides/highschool-credit-system.html">고교학점제 진로선택과목, 내신 반영은 어떻게 하나</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="gpa.html">내신 등급 계산기</a>
+        <a href="suneung-min.html">수능 최저 체커</a>
+        <a href="target-score.html">목표점수 역산기</a>
+        <a href="timer.html">D-Day &amp; 타이머</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="../guides/index.html">전체 가이드</a>
+        <a href="../guides/naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="../guides/suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="../guides/exam-time-management.html">시험 시간 배분</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/gpa.js"></script>
+</body>
+</html>

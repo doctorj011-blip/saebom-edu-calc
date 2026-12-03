@@ -1,0 +1,7 @@
+# Google AdSense ads.txt
+#
+# 1) AdSense 승인 후 [AdSense > 사이트 > ads.txt] 에서 안내하는 줄을 그대로 붙여 넣으세요.
+# 2) 발급값(pub-0000000000000000)을 실제 게시자 ID로 바꾸고, 아래 주석을 해제하세요.
+# 3) 형식: <광고 시스템 도메인>, <게시자 ID>, DIRECT, <인증 기관 ID>
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

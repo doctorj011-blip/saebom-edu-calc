@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수능 최저학력기준 계산기 — 3합 6·2합 4 충족 여부 즉시 판정 | 새봄 입시계산기</title>
+<meta name="description" content="국어·수학·영어·한국사·탐구 등급을 입력하면 3합 6, 3합 7, 2합 4, 2합 5 등 수능 최저학력기준 충족 여부를 즉시 판정합니다. 탐구 1과목·2과목(합산·평균·절사) 반영 방식과 영어 포함 여부를 선택할 수 있습니다.">
+<meta name="keywords" content="수능 최저학력기준, 수능 최저 계산기, 3합6, 2합4, 수능 등급 합, 탐구 반영">
+<link rel="canonical" href="https://doctorj011-blip.github.io/saebom-edu-calc/tools/suneung-min.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수능 최저학력기준 계산기 — 3합 6·2합 4 충족 여부 즉시 판정">
+<meta property="og:description" content="수능 등급을 넣으면 최저학력기준 충족 여부를 바로 판정합니다. 탐구 반영 방식 선택 지원.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<!-- ▼ Google AdSense 로더 : 승인 후 주석 해제
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "수능 최저학력기준 계산기",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "url": "https://doctorj011-blip.github.io/saebom-edu-calc/tools/suneung-min.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="gpa.html">내신 계산기</a>
+      <a href="suneung-min.html">수능 최저</a>
+      <a href="target-score.html">목표점수 역산</a>
+      <a href="timer.html">D-Day·타이머</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span>수능 최저학력기준 계산기</nav>
+      <h1>수능 최저학력기준 계산기</h1>
+      <p>‘3합 6’은 세 과목 등급의 <strong>합</strong>이 6 이하라는 뜻입니다. 수능 등급을 넣고 대학이 쓰는 반영 방식을 고르면, 내가 그 기준을 충족하는지 바로 확인할 수 있습니다.</p>
+    </div>
+
+    <!-- ▼ 광고 영역 (본문 상단) : 승인 후 주석 해제
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    -->
+
+    <div class="calc-layout" style="margin-top:22px">
+      <div>
+        <section class="panel">
+          <h2 class="mt-0">1. 수능 등급 입력</h2>
+          <div class="field-row" style="gap:14px 18px">
+            <div class="field"><label for="gKorean">국어</label><select id="gKorean"></select></div>
+            <div class="field"><label for="gMath">수학</label><select id="gMath"></select></div>
+            <div class="field"><label for="gEnglish">영어</label><select id="gEnglish"></select></div>
+            <div class="field"><label for="gHistory">한국사</label><select id="gHistory"></select></div>
+            <div class="field"><label for="gT1">탐구 1</label><select id="gT1"></select></div>
+            <div class="field"><label for="gT2">탐구 2</label><select id="gT2"></select></div>
+          </div>
+          <p class="help">응시하지 않았거나 아직 성적이 없는 영역은 ‘미응시’로 두세요. 영어·한국사는 절대평가로 1~9등급이 모두 부여됩니다.</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="mt-0">2. 최저학력기준 선택</h2>
+          <div class="field" style="margin-bottom:14px">
+            <span class="field-label">기준 프리셋</span>
+            <div class="chips" id="presetChips">
+              <button class="chip active" data-n="3" data-m="6" type="button">3합 6</button>
+              <button class="chip" data-n="3" data-m="7" type="button">3합 7</button>
+              <button class="chip" data-n="3" data-m="8" type="button">3합 8</button>
+              <button class="chip" data-n="2" data-m="4" type="button">2합 4</button>
+              <button class="chip" data-n="2" data-m="5" type="button">2합 5</button>
+              <button class="chip" data-n="2" data-m="6" type="button">2합 6</button>
+              <button class="chip" data-n="custom" type="button">커스텀</button>
+            </div>
+          </div>
+          <div class="field-row" style="margin-bottom:14px">
+            <div class="field"><label for="nSubj">반영 과목 수</label><select id="nSubj" style="width:110px">
+              <option value="1">1과목</option><option value="2">2과목</option><option value="3" selected>3과목</option><option value="4">4과목</option>
+            </select></div>
+            <div class="field"><label for="mSum">등급 합 기준</label><input id="mSum" type="number" min="1" max="36" step="1" value="6" style="width:110px"></div>
+            <div class="field"><label for="tamguMode">탐구 반영 방식</label><select id="tamguMode" style="width:220px">
+              <option value="avg_round" selected>2과목 평균 (반올림)</option>
+              <option value="avg_floor">2과목 평균 (절사)</option>
+              <option value="sum">2과목 합산 (한 영역으로)</option>
+              <option value="best">2과목 중 좋은 1과목</option>
+            </select></div>
+            <div class="field"><label for="engMode">영어 반영</label><select id="engMode" style="width:190px">
+              <option value="include" selected>등급 합에 포함</option>
+              <option value="exclude">제외 (별도 요건)</option>
+            </select></div>
+          </div>
+          <p class="help">탐구 2과목을 ‘한 영역’으로 묶는지, 영어 등급을 합에 넣는지는 대학·전형마다 다릅니다. 모집요강의 ‘수능 최저학력기준’ 항목에서 확인한 뒤 선택하세요.</p>
+        </section>
+      </div>
+
+      <div>
+        <div class="result-card" aria-live="polite">
+          <div class="result-label" id="verdictLabel">판정 결과</div>
+          <div class="result-big" id="verdictBig" style="font-size:34px">-</div>
+          <div id="verdictBox"></div>
+          <div style="margin-top:12px">
+            <div class="kv"><span class="k">최저 조합 등급 합</span><span class="v" id="bestSum">-</span></div>
+            <div class="kv"><span class="k">기준</span><span class="v" id="criteriaText">3과목 합 6 이하</span></div>
+            <div class="kv"><span class="k">여유 / 초과</span><span class="v" id="marginText">-</span></div>
+          </div>
+        </div>
+
+        <section class="panel" style="margin-top:18px">
+          <h2 class="mt-0" style="font-size:17px">영역별 반영 값</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>영역</th><th class="num">등급</th><th class="num">반영 값</th></tr></thead>
+              <tbody id="areaBody"></tbody>
+            </table>
+          </div>
+          <p class="help mb-0" id="historyNote"></p>
+        </section>
+
+        <section class="panel" style="margin-top:18px">
+          <h2 class="mt-0" style="font-size:17px">가능한 모든 조합</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>조합</th><th class="num">합</th><th class="num">판정</th></tr></thead>
+              <tbody id="comboBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ▼ 광고 영역 (본문 중단) : 승인 후 주석 해제
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    -->
+
+    <section class="section" style="padding-top:26px">
+      <h2 style="font-size:20px">‘합’ 기준을 읽는 세 가지 요령</h2>
+      <p>
+        첫째, <strong>몇 개 영역을 요구하는지</strong>를 먼저 봐야 합니다. ‘3합 6’은 상위 3개 영역의 등급 합이 6 이하, ‘2합 4’는 상위 2개 영역의 합이
+        4 이하라는 뜻입니다. 같은 6이라는 숫자라도 2합 6과 3합 6은 난이도가 전혀 다릅니다. 2합 6은 두 과목 합이 6, 즉 평균 3등급이면 충족되지만
+        3합 6은 세 과목 평균 2등급이어야 합니다.
+      </p>
+      <p>
+        둘째, <strong>탐구를 어떻게 묶는지</strong>가 결과를 바꿉니다. 탐구 2과목을 평균(반올림·절사)으로 반영하는 대학, 2과목 합산을 한 영역 값으로
+        쓰는 대학, 좋은 1과목만 쓰는 대학이 모두 있습니다. 예를 들어 탐구가 1등급·1등급이면 합산 방식에서는 반영 값이 2가 되지만, 평균 방식에서는
+        1이 됩니다. 같은 성적이 방식에 따라 유불리가 갈리는 지점입니다.
+      </p>
+      <p>
+        셋째, <strong>영어와 한국사</strong>입니다. 영어를 등급 합에 포함하는 대학, 감점만 하는 대학, 별도 최소 등급(예: 3등급 이내)만 요구하는 대학이
+        있습니다. 한국사는 대부분 ‘응시 필수’ 또는 ‘4등급 이내’ 같은 별도 요건으로 처리합니다. 계산기에서는 한국사 등급을 별도로 표시해 주니,
+        지원할 대학의 요건과 직접 대조해 보세요. 자세한 계산 원리는
+        <a href="../guides/suneung-minimum-sum.html">수능 최저학력기준 ‘합’ 계산법</a>에서 다룹니다.
+      </p>
+    </section>
+
+    <div class="related">
+      <h2>함께 보면 좋은 도구·가이드</h2>
+      <ul>
+        <li><a href="timer.html">수능 D-Day &amp; 교시별 타이머 — 실전 시간 감각 만들기</a></li>
+        <li><a href="../guides/suneung-minimum-sum.html">수시 수능 최저학력기준 ‘합’ 계산법</a></li>
+        <li><a href="../guides/percentile-vs-standard-score.html">백분위 vs 표준점수 vs 등급 — 수능 성적표 읽는 법</a></li>
+        <li><a href="../guides/mock-exam-utilization.html">6월·9월 모의평가 100% 활용법</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="gpa.html">내신 등급 계산기</a>
+        <a href="suneung-min.html">수능 최저 체커</a>
+        <a href="target-score.html">목표점수 역산기</a>
+        <a href="timer.html">D-Day &amp; 타이머</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="../guides/index.html">전체 가이드</a>
+        <a href="../guides/naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="../guides/suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="../guides/exam-time-management.html">시험 시간 배분</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/suneung-min.js"></script>
+</body>
+</html>

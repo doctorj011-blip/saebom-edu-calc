@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수능 D-Day 카운터 &amp; 교시별 실전 타이머 (국어 80분·수학 100분) | 새봄 입시계산기</title>
+<meta name="description" content="수능 날짜까지 남은 D-Day를 세고, 국어 80분·수학 100분·영어 70분·탐구 30분 실전 타이머로 시간 감각을 훈련하세요. 2028·2029·2030학년도 수능 시행일 기준입니다.">
+<meta name="keywords" content="수능 디데이, 수능 D-Day, 수능 타이머, 국어 80분, 수학 100분, 영어 70분, 탐구 30분">
+<link rel="canonical" href="https://doctorj011-blip.github.io/saebom-edu-calc/tools/timer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="수능 D-Day 카운터 &amp; 교시별 실전 타이머">
+<meta property="og:description" content="수능까지 남은 날짜와 교시별 실전 타이머를 한 화면에서.">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<!-- ▼ Google AdSense 로더 : 승인 후 주석 해제
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "수능 D-Day 카운터 & 교시별 타이머",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "url": "https://doctorj011-blip.github.io/saebom-edu-calc/tools/timer.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="gpa.html">내신 계산기</a>
+      <a href="suneung-min.html">수능 최저</a>
+      <a href="target-score.html">목표점수 역산</a>
+      <a href="timer.html">D-Day·타이머</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span>수능 D-Day &amp; 타이머</nav>
+      <h1>수능 D-Day &amp; 교시별 실전 타이머</h1>
+      <p>수능까지 남은 날짜를 확인하고, 실제 시험 시간표와 같은 길이의 타이머로 시간 배분을 연습하세요. 타이머는 브라우저에서만 동작하며 소리는 기기 볼륨에 따릅니다.</p>
+    </div>
+
+    <section class="panel" style="margin-top:20px">
+      <h2 class="mt-0">수능 D-Day</h2>
+      <div class="field-row" style="margin-bottom:16px">
+        <div class="field">
+          <label for="examSelect">시험 선택</label>
+          <select id="examSelect" style="min-width:280px">
+            <option value="2027-11-18" selected>2028학년도 수능 · 2027년 11월 18일(목)</option>
+            <option value="2028-11-16">2029학년도 수능 · 2028년 11월 16일(목)</option>
+            <option value="2029-11-15">2030학년도 수능 · 2029년 11월 15일(목)</option>
+            <option value="2026-11-19">2027학년도 수능 · 2026년 11월 19일(목) · 지난 시험</option>
+            <option value="custom">직접 입력 (모의평가·학교 시험 등)</option>
+          </select>
+        </div>
+        <div class="field hide" id="customDateBox">
+          <label for="customDate">날짜</label>
+          <input id="customDate" type="date" value="2027-11-18">
+        </div>
+      </div>
+      <div class="dday-grid">
+        <div class="dday-box">
+          <div class="t">남은 날짜</div>
+          <div class="d" id="ddayNum">-<span>일</span></div>
+          <div class="s" id="ddayLabel">-</div>
+        </div>
+        <div class="dday-box">
+          <div class="t">시험일</div>
+          <div class="d" style="font-size:20px" id="examDateText">-</div>
+          <div class="s" id="examDayText">-</div>
+        </div>
+        <div class="dday-box">
+          <div class="t">남은 주</div>
+          <div class="d" id="weekNum">-<span>주</span></div>
+          <div class="s">주 단위 계획 세우기</div>
+        </div>
+      </div>
+      <p class="help">D-Day는 시험일 0시 기준으로 계산합니다. 수능은 원칙적으로 11월 셋째 주 목요일에 시행되며, 세부 일정은 한국교육과정평가원 공고로 확정됩니다.</p>
+    </section>
+
+    <!-- ▼ 광고 영역 (본문 상단) : 승인 후 주석 해제
+    <div class="ad-slot">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+    -->
+
+    <section class="panel">
+      <h2 class="mt-0">실전 타이머</h2>
+      <div class="timer-stage">
+        <div class="timer-subject" id="timerSubject">국어 영역 · 80분</div>
+        <div class="timer-clock" id="timerClock" role="timer" aria-live="off">80:00</div>
+        <div class="progress"><i id="timerBar"></i></div>
+        <div class="timer-actions">
+          <button class="btn btn-primary" id="startBtn" type="button">시작</button>
+          <button class="btn btn-ghost" id="pauseBtn" type="button" disabled>일시정지</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">초기화</button>
+        </div>
+      </div>
+      <div class="timer-presets" id="presets">
+        <button type="button" data-min="80" data-name="국어 영역" class="active"><span class="n">국어</span><span class="m">80분 · 45문항</span></button>
+        <button type="button" data-min="100" data-name="수학 영역"><span class="n">수학</span><span class="m">100분 · 30문항</span></button>
+        <button type="button" data-min="70" data-name="영어 영역"><span class="n">영어</span><span class="m">70분 · 45문항(듣기 17)</span></button>
+        <button type="button" data-min="30" data-name="한국사 영역"><span class="n">한국사</span><span class="m">30분 · 20문항</span></button>
+        <button type="button" data-min="40" data-name="탐구 영역 (1과목 · 2028학년도)"><span class="n">탐구 40분</span><span class="m">2028학년도 · 25문항</span></button>
+        <button type="button" data-min="30" data-name="탐구 영역 (1과목 · 2027학년도까지)"><span class="n">탐구 30분</span><span class="m">2027학년도까지 · 20문항</span></button>
+      </div>
+      <div class="field-row" style="margin-top:14px">
+        <div class="field"><label for="customMin">직접 설정 (분)</label><input id="customMin" type="number" min="1" max="300" step="1" value="45" style="width:110px"></div>
+        <button class="btn btn-ghost btn-sm" id="setCustom" type="button" style="margin-bottom:1px">이 시간으로 설정</button>
+      </div>
+      <p class="help">· 2028학년도 수능부터 사회·과학탐구는 과목당 25문항 40분으로 바뀝니다(2027학년도까지는 과목당 20문항 30분). 2과목을 연속으로 풀 때는 80분을 설정하세요.<br>
+        · 마지막 5분이 되면 시계가 빨간색으로 바뀝니다. 종료 시 알림음이 3회 울립니다.</p>
+    </section>
+
+    <section class="section" style="padding-top:26px">
+      <h2 style="font-size:20px">수능 당일 시간표 (참고)</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>교시</th><th>영역</th><th>시험 시간</th><th class="num">문항</th></tr></thead>
+          <tbody>
+            <tr><td>1교시</td><td>국어</td><td>08:40 ~ 10:00 (80분)</td><td class="num">45</td></tr>
+            <tr><td>2교시</td><td>수학</td><td>10:30 ~ 12:10 (100분)</td><td class="num">30</td></tr>
+            <tr><td>3교시</td><td>영어</td><td>13:10 ~ 14:20 (70분, 듣기 17문항 포함)</td><td class="num">45</td></tr>
+            <tr><td>4교시</td><td>한국사</td><td>14:50 ~ 15:20 (30분)</td><td class="num">20</td></tr>
+            <tr><td>4교시</td><td>탐구 1과목</td><td>30분 (2027학년도까지) / 40분 (2028학년도부터)</td><td class="num">20 / 25</td></tr>
+            <tr><td>4교시</td><td>탐구 2과목</td><td>30분 / 40분 (1과목과 동일)</td><td class="num">20 / 25</td></tr>
+            <tr><td>5교시</td><td>제2외국어/한문</td><td>40분 (현행) / 30분 (2028학년도부터)</td><td class="num">30 / 20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="help">시험실 입실은 오전 8시 10분까지이며, 점심시간은 12:10 ~ 13:00입니다. 4교시 이후 탐구·제2외국어의 시각은 2028학년도부터 시험 시간이 조정되면 함께 바뀔 수 있으므로, 당해 연도 시행계획 공고를 확인하세요.</p>
+      <p>
+        시간 감각은 시험장에서 가장 먼저 무너지는 것입니다. 평소 공부할 때도 <a href="../guides/exam-time-management.html">실제 시험 시간과 같은 길이로
+        타이머를 켜고 푸는 연습</a>을 하면, 시험장에서 ‘아직 시간이 남았다’는 착각이나 ‘다 풀었는데 검토할 시간이 없다’는 상황을 줄일 수 있습니다.
+      </p>
+    </section>
+
+    <div class="related">
+      <h2>함께 보면 좋은 도구·가이드</h2>
+      <ul>
+        <li><a href="suneung-min.html">수능 최저학력기준 계산기 — 목표 등급 합 충족 여부 확인</a></li>
+        <li><a href="../guides/exam-time-management.html">수능 국어 80분·수학 100분 시간 배분 전략</a></li>
+        <li><a href="../guides/mock-exam-utilization.html">6월·9월 모의평가 100% 활용법</a></li>
+        <li><a href="../guides/math-error-note.html">수학 오답노트, 제대로 쓰는 법</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="gpa.html">내신 등급 계산기</a>
+        <a href="suneung-min.html">수능 최저 체커</a>
+        <a href="target-score.html">목표점수 역산기</a>
+        <a href="timer.html">D-Day &amp; 타이머</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="../guides/index.html">전체 가이드</a>
+        <a href="../guides/naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="../guides/suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="../guides/exam-time-management.html">시험 시간 배분</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/timer.js"></script>
+</body>
+</html>
