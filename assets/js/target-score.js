@@ -43,9 +43,11 @@
 
     var big = el("needScore");
     var sub = el("needSub");
+    var unitEl = document.querySelector(".result-big .unit");
 
     if (perPoint <= 0) {
       big.textContent = "-";
+      if (unitEl) unitEl.style.display = "none";
       sub.textContent = "기말고사 반영비율이 0%입니다. 반영비율을 확인하세요.";
       el("targetTable").innerHTML = "<tr><td colspan='3' class='muted small'>기말 반영비율이 없어 계산할 수 없습니다.</td></tr>";
       return;
@@ -53,17 +55,20 @@
 
     if (need > 100) {
       big.textContent = "불가능";
+      if (unitEl) unitEl.style.display = "none";
       big.style.fontSize = "34px";
       big.style.color = "var(--danger)";
       sub.innerHTML = "기말에서 <strong>" + fmt(Math.min(need, 999), 1) + "점</strong>이 필요해 100점으로도 목표에 닿지 않습니다. 최대 달성 가능 총점은 " +
         fmt(secured + fw, 1) + "점입니다.";
     } else if (need <= 0) {
       big.textContent = "0";
+      if (unitEl) unitEl.style.display = "";
       big.style.fontSize = "";
       big.style.color = "var(--ok)";
       sub.innerHTML = "기말 0점이어도 목표 " + fmt(target, 1) + "점을 넘습니다. 이미 확보한 점수가 충분합니다.";
     } else {
       big.textContent = fmt(need, 1);
+      if (unitEl) unitEl.style.display = "";
       big.style.fontSize = "";
       big.style.color = "var(--navy)";
       sub.innerHTML = "100점 만점 기준입니다." + (finMax !== 100 ? " 기말 만점 " + finMax + "점 기준으로는 <strong>" + fmt(needScaled, 1) + "점</strong>입니다." : "");

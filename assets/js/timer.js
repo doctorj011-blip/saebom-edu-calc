@@ -146,7 +146,7 @@
   function setMinutes(min, name) {
     totalSec = Math.max(1, Math.round(min * 60));
     reset();
-    $("timerSubject").textContent = name + " · " + Math.round(min) + "분";
+    $("timerSubject").textContent = name + " · " + Math.max(1, Math.round(min)) + "분";
   }
 
   $("startBtn").addEventListener("click", start);

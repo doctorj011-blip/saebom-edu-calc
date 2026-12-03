@@ -115,6 +115,7 @@
     var simple = rows.length ? rows.reduce(function (a, b) { return a + b.level; }, 0) / rows.length : null;
 
     document.getElementById("gpaValue").textContent = overall == null ? "-" : fmt(overall, 2);
+    document.querySelector(".result-big .unit").style.display = overall == null ? "none" : "";
     document.getElementById("subjectCount").textContent = rows.length + "과목";
     document.getElementById("unitSum").textContent = units + "단위";
     document.getElementById("simpleAvg").textContent = simple == null ? "-" : fmt(simple, 2) + " 등급";
