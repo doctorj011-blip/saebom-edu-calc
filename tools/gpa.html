@@ -106,6 +106,19 @@
               <button class="chip" data-filter="kmes" type="button">국영수사과</button>
             </div>
           </div>
+          <div class="field" style="margin-bottom:16px">
+            <span class="field-label">학기 선택 (특정 학기만 계산)</span>
+            <select id="termFilter" style="min-width:200px">
+              <option value="all" selected>전체 학기</option>
+              <option value="1-1">1학년 1학기</option>
+              <option value="1-2">1학년 2학기</option>
+              <option value="2-1">2학년 1학기</option>
+              <option value="2-2">2학년 2학기</option>
+              <option value="3-1">3학년 1학기</option>
+              <option value="3-2">3학년 2학기</option>
+            </select>
+            <p class="help">특정 학기를 고르면 그 학기 과목만으로 가중평균을 계산합니다. 이때 학년별 반영비율은 적용되지 않습니다.</p>
+          </div>
           <div class="field">
             <span class="field-label">학년별 반영비율</span>
             <div class="field-row">

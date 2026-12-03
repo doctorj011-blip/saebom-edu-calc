@@ -84,7 +84,9 @@
 
   function calc() {
     var all = readRows();
-    var rows = all.filter(function (r) { return r.valid; });
+    var termFilter = document.getElementById("termFilter").value;
+    var validRows = all.filter(function (r) { return r.valid; });
+    var rows = termFilter === "all" ? validRows : validRows.filter(function (r) { return r.term === termFilter; });
     rowCount.textContent = all.length + "과목";
 
     var byYear = { 1: [], 2: [], 3: [] };
@@ -103,7 +105,12 @@
       }
     });
 
-    var overall = sumRatio > 0 ? sumScore / sumRatio : null;
+    var overall;
+    if (termFilter !== "all") {
+      overall = weighted(rows);            // 학기 단위: 해당 학기 가중평균
+    } else {
+      overall = sumRatio > 0 ? sumScore / sumRatio : null;
+    }
     var units = rows.reduce(function (a, b) { return a + b.unit; }, 0);
     var simple = rows.length ? rows.reduce(function (a, b) { return a + b.level; }, 0) / rows.length : null;
 
@@ -116,6 +123,9 @@
     var sub = document.getElementById("gpaSub");
     if (overall == null) {
       sub.textContent = "등급과 단위수를 입력하면 자동으로 계산됩니다.";
+    } else if (termFilter !== "all") {
+      var label2 = filter === "all" ? "전과목" : (filter === "kme" ? "국영수" : "국영수사과");
+      sub.textContent = label2 + " 기준 · " + termFilter + " 학기만 계산";
     } else {
       var label = filter === "all" ? "전과목" : (filter === "kme" ? "국영수" : "국영수사과");
       var missing = 3 - usedYears;
@@ -125,6 +135,14 @@
     // 학년·학기별 표
     var tb = document.getElementById("breakdownBody");
     var html = "";
+    if (termFilter !== "all") {
+      html = rows.length
+        ? "<tr><td><strong>" + termFilter + "</strong></td><td class='num'>" + rows.length + "</td><td class='num'>" + units +
+          "</td><td class='num'><strong>" + fmt(overall, 2) + "</strong></td></tr>"
+        : "<tr><td colspan='4' class='muted small'>해당 학기 데이터 없음</td></tr>";
+      tb.innerHTML = html;
+      return;
+    }
     yearStats.forEach(function (s) {
       if (s.count === 0) return;
       html += "<tr><td><strong>" + s.year + "학년</strong></td><td class='num'>" + s.count + "</td><td class='num'>" + s.unit + "</td><td class='num'><strong>" +
@@ -201,6 +219,13 @@
       customBox.classList.add("hide");
       calc();
     }
+  });
+
+  document.getElementById("termFilter").addEventListener("change", function () {
+    var single = this.value !== "all";
+    preset.disabled = single;
+    preset.style.opacity = single ? ".45" : "1";
+    calc();
   });
   ["r1", "r2", "r3"].forEach(function (id, idx) {
     document.getElementById(id).addEventListener("input", function (e) {
