@@ -41,6 +41,7 @@
       <a href="suneung-min.html">수능 최저</a>
       <a href="target-score.html">목표점수 역산</a>
       <a href="timer.html">D-Day·타이머</a>
+      <a href="mock-record.html">성적 기록</a>
       <a href="../guides/index.html">가이드</a>
       <a href="../about.html">소개</a>
     </nav>
@@ -173,10 +174,62 @@
       </p>
     </section>
 
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px">입력 예시로 판정 확인하기</h2>
+      <p>
+        아래는 같은 학생의 등급을 서로 다른 기준에 넣었을 때 결과가 어떻게 갈리는지 보여 주는 예시입니다. 국어 2 · 수학 3 · 영어 2 · 한국사 3 · 탐구 4·5로 입력하고 기준만 바꿔 보세요.
+      </p>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>기준</th><th>설정</th><th class="num">판정</th></tr></thead>
+            <tbody>
+              <tr><td>국·수·영·탐 중 3과목 합 6 이하</td><td>3과목 / 합 6 / 탐구 2과목 평균(반올림) / 영어 포함</td><td class="num">미충족 (합 7)</td></tr>
+              <tr><td>국·수·탐 중 2과목 합 5 이하</td><td>2과목 / 합 5 / 탐구 2과목 평균 / 영어 제외</td><td class="num">충족 (합 5)</td></tr>
+              <tr><td>3과목 합 7 이하</td><td>3과목 / 합 7 / 영어 포함</td><td class="num">충족 (합 7)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="help mb-0">탐구 4·5의 평균은 반올림하면 5, 절사하면 4가 됩니다. 이 한 칸 차이가 합 기준을 넘고 못 넘고를 가르는 경우가 많으니, 지원 대학이 어느 방식을 쓰는지 꼭 확인하세요.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">결과 화면을 읽는 순서</h2>
+      <ol>
+        <li><strong>판정 결과</strong>부터 봅니다. 충족·미충족과 함께 여유 또는 초과 폭이 표시됩니다.</li>
+        <li><strong>최저 조합 등급 합</strong>을 확인합니다. 내가 고른 과목 수 기준으로 가장 유리한 조합의 합입니다.</li>
+        <li><strong>영역별 반영 값</strong> 표에서 탐구가 어떻게 묶였는지 확인합니다. 2과목 평균, 합산, 상위 1과목 중 무엇을 골랐는지에 따라 값이 달라집니다.</li>
+        <li><strong>가능한 모든 조합</strong> 표를 봅니다. 지금은 미충족이어도 어떤 과목을 올리면 충족되는지 보여 줍니다.</li>
+      </ol>
+      <div class="note">
+        <strong>주의:</strong> 이 계산기는 일반적인 ‘등급 합’ 기준을 판정합니다. 대학이 ‘각 영역 3등급 이내’처럼 개별 상한을 두거나, 영어를 감점으로만 처리하는 경우에는 결과가 달라질 수 있습니다.
+        유형별 해설은 <a href="../guides/suneung-minimum-types.html">수능 최저 유형 다섯 가지</a>를 참고하세요.
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>모의평가 등급으로 넣어도 되나요?</summary>
+          <p>됩니다. 최저 기준은 수능 등급으로 판정되지만, 모의평가 등급으로 미리 충족 가능성을 점검하는 용도로 쓰는 것이 일반적입니다. 회차별 추이는 <a href="mock-record.html">성적 기록 플래너</a>에 남겨 두세요.</p>
+        </details>
+        <details>
+          <summary>한국사는 왜 판정에 포함되지 않나요?</summary>
+          <p>한국사는 필수 응시이지만 대부분 ‘응시’ 또는 ‘4등급 이내’ 같은 별도 요건으로 처리합니다. 계산기에서는 한국사 등급을 표에 따로 표시해 주니, 지원 대학의 요건과 직접 대조하세요.</p>
+        </details>
+        <details>
+          <summary>탐구를 2과목 모두 입력해야 하나요?</summary>
+          <p>반영 방식이 ‘상위 1과목’이면 1과목만 넣어도 되지만, 평균·합산 방식에서는 2과목을 모두 넣어야 정확합니다. 2028학년도부터는 통합사회·통합과학을 모두 응시하므로 두 칸을 모두 채우는 습관이 좋습니다.</p>
+        </details>
+      </div>
+    </section>
+
     <div class="related">
       <h2>함께 보면 좋은 도구·가이드</h2>
       <ul>
-        <li><a href="timer.html">수능 D-Day &amp; 교시별 타이머 — 실전 시간 감각 만들기</a></li>
+        <li><a href="mock-record.html">모의고사·수능 성적 기록 플래너 — 회차별 등급 추이 관리</a></li>
         <li><a href="../guides/suneung-minimum-sum.html">수시 수능 최저학력기준 ‘합’ 계산법</a></li>
         <li><a href="../guides/percentile-vs-standard-score.html">백분위 vs 표준점수 vs 등급 — 수능 성적표 읽는 법</a></li>
         <li><a href="../guides/mock-exam-utilization.html">6월·9월 모의평가 100% 활용법</a></li>
@@ -198,6 +251,7 @@
         <a href="suneung-min.html">수능 최저 체커</a>
         <a href="target-score.html">목표점수 역산기</a>
         <a href="timer.html">D-Day &amp; 타이머</a>
+        <a href="mock-record.html">모의고사 성적 기록</a>
       </div>
       <div>
         <h4>가이드</h4>

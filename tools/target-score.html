@@ -41,6 +41,7 @@
       <a href="suneung-min.html">수능 최저</a>
       <a href="target-score.html">목표점수 역산</a>
       <a href="timer.html">D-Day·타이머</a>
+      <a href="mock-record.html">성적 기록</a>
       <a href="../guides/index.html">가이드</a>
       <a href="../about.html">소개</a>
     </nav>
@@ -157,10 +158,67 @@
       </p>
     </section>
 
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px">입력 예시: 목표 88점, 기말 반영 40%</h2>
+      <p>
+        중간고사 35%에 82점, 수행평가 25%에 95점, 기말고사 40%인 과목에서 목표를 88점으로 잡아 봅니다.
+      </p>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>평가</th><th class="num">반영비율</th><th class="num">득점</th><th class="num">기여 점수</th></tr></thead>
+            <tbody>
+              <tr><td>중간고사</td><td class="num">35%</td><td class="num">82</td><td class="num">28.70</td></tr>
+              <tr><td>수행평가</td><td class="num">25%</td><td class="num">95</td><td class="num">23.75</td></tr>
+              <tr><td>기말고사</td><td class="num">40%</td><td class="num">?</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kv" style="margin-top:12px"><span class="k">이미 확보한 점수</span><span class="v">52.45점</span></div>
+        <div class="kv"><span class="k">목표까지 남은 점수</span><span class="v">35.55점</span></div>
+        <div class="kv"><span class="k">기말 필요 점수 (100점 만점)</span><span class="v">88.9점</span></div>
+        <div class="kv"><span class="k">기말 0점일 때 / 100점일 때 총점</span><span class="v">52.45점 / 92.45점</span></div>
+        <p class="help mb-0">남은 35.55점을 40% 비중으로 채워야 하므로 35.55 ÷ 0.4 ≈ 88.9점이 필요합니다. 기말 만점이 100점이 아니면 같은 비율로 환산해 표시됩니다.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">결과 숫자에 따라 달라지는 판단</h2>
+      <ul>
+        <li><strong>필요 점수가 70점 미만:</strong> 여유가 있습니다. 이 과목에 쓰는 시간을 줄이고 다른 과목의 목표를 올리는 편이 총량에서 유리합니다.</li>
+        <li><strong>70~95점:</strong> 현실적인 목표입니다. 기말 범위에서 실수 위험이 큰 단원을 먼저 정리하세요.</li>
+        <li><strong>95점 초과~100점:</strong> 거의 만점이 필요합니다. 수행평가 잔여 과제로 총점을 올릴 수 있는지 함께 보세요.</li>
+        <li><strong>‘불가능’ 표시:</strong> 이 과목만으로는 목표에 도달할 수 없습니다. 목표를 낮추거나, 다른 과목에서 확보할 점수를 찾는 판단이 필요합니다.</li>
+      </ul>
+      <div class="note">
+        <strong>함께 보기:</strong> ‘기말 1점당 총점 상승’은 기말 반영비율을 100으로 나눈 값입니다. 반영비율이 40%라면 기말 1점은 총점 0.4점과 같습니다.
+        수행평가 1점의 가치와 비교해, 남은 시간을 어디에 쓸지 정하세요. 학기 전체 계획은
+        <a href="../guides/exam-two-week-plan.html">시험 2주 전 대비표</a>에서 이어집니다.
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>반영비율 합이 100%가 아니면 어떻게 되나요?</summary>
+          <p>화면에 경고가 표시됩니다. 학교에 따라 중간·기말·수행의 비율이 다르게 공지되므로, 교과 담당 교사가 안내한 비율을 그대로 넣고 합계가 100%인지 확인하세요.</p>
+        </details>
+        <details>
+          <summary>수행평가 만점이 100점이 아닙니다.</summary>
+          <p>100점 만점으로 환산해 입력합니다. 예를 들어 20점 만점에 18점을 받았다면 90점으로 바꿔 넣습니다. 환산을 하지 않으면 기여 점수가 실제보다 작게 계산됩니다.</p>
+        </details>
+        <details>
+          <summary>이 점수대로 받으면 몇 등급인가요?</summary>
+          <p>원점수와 석차등급은 다릅니다. 시험이 쉬우면 같은 원점수라도 등급이 낮아질 수 있습니다. 원점수 목표는 이 계산기로, 등급 목표는 <a href="gpa.html">내신 등급 계산기</a>로 관리하세요.</p>
+        </details>
+      </div>
+    </section>
+
     <div class="related">
       <h2>함께 보면 좋은 도구·가이드</h2>
       <ul>
-        <li><a href="gpa.html">내신 등급 평균 계산기 — 학기 성적을 등급으로 환산</a></li>
+        <li><a href="mock-record.html">모의고사·수능 성적 기록 플래너 — 수능 쪽 목표 관리</a></li>
         <li><a href="../guides/exam-score-backward.html">중간·기말 반영비율로 목표점수 역산하는 방법</a></li>
         <li><a href="../guides/exam-time-management.html">수능 국어 80분·수학 100분, 시간 배분 전략</a></li>
         <li><a href="../guides/naesin-grade-calculation.html">내신 등급 계산법 — 이수단위·석차등급·가중평균</a></li>
@@ -182,6 +240,7 @@
         <a href="suneung-min.html">수능 최저 체커</a>
         <a href="target-score.html">목표점수 역산기</a>
         <a href="timer.html">D-Day &amp; 타이머</a>
+        <a href="mock-record.html">모의고사 성적 기록</a>
       </div>
       <div>
         <h4>가이드</h4>

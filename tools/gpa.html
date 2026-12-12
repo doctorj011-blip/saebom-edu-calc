@@ -41,6 +41,7 @@
       <a href="suneung-min.html">수능 최저</a>
       <a href="target-score.html">목표점수 역산</a>
       <a href="timer.html">D-Day·타이머</a>
+      <a href="mock-record.html">성적 기록</a>
       <a href="../guides/index.html">가이드</a>
       <a href="../about.html">소개</a>
     </nav>
@@ -196,9 +197,81 @@
       </p>
     </section>
 
+    <section class="section" style="padding-top:8px">
+      <h2 style="font-size:20px">이 계산기를 쓰는 순서</h2>
+      <div class="panel">
+        <ol style="margin:0;padding-left:20px">
+          <li style="margin-bottom:10px"><strong>성적표에서 과목·단위수·석차등급을 옮겨 적습니다.</strong> 학교 성적표의 ‘단위수’와 ‘석차등급’을 그대로 쓰면 됩니다. 성취평가제 과목(진로선택·교양)은 석차등급이 없으므로 ‘기타’로 두지 말고 아예 제외하세요.</li>
+          <li style="margin-bottom:10px"><strong>교과 필터를 바꿔 두 값을 모두 확인합니다.</strong> 전과목 기준과 국영수(또는 국영수사과) 기준을 각각 계산해, 지원할 대학의 반영 교과와 맞는 값을 골라 씁니다.</li>
+          <li style="margin-bottom:10px"><strong>학년별 반영비율을 대학 기준으로 바꿉니다.</strong> 모집요강의 ‘학년별 반영비율’을 확인해 선택하거나 직접 입력합니다. 1학년 성적이 낮은 학생은 20:40:40, 30:30:40이 유리한 경우가 많습니다.</li>
+          <li><strong>‘절사 표기’ 값을 함께 봅니다.</strong> 대학이 소수 둘째 자리에서 절사하는 경우가 있어, 반올림 값과 0.01 차이로 지원 가능 여부가 갈리기도 합니다.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">입력 예시로 결과 확인하기</h2>
+      <p>
+        아래는 1학년 1학기 성적표 여섯 과목을 그대로 옮긴 예시입니다. ‘예시로 채우기’ 버튼을 누르면 이보다 많은 과목이 채워지지만, 원리를 확인하려면 여섯 과목이면 충분합니다.
+      </p>
+      <div class="panel">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>과목</th><th>교과</th><th class="num">단위수</th><th class="num">석차등급</th></tr></thead>
+            <tbody>
+              <tr><td>국어</td><td>국어</td><td class="num">5</td><td class="num">2</td></tr>
+              <tr><td>수학</td><td>수학</td><td class="num">4</td><td class="num">1</td></tr>
+              <tr><td>영어</td><td>영어</td><td class="num">3</td><td class="num">2</td></tr>
+              <tr><td>통합사회</td><td>사회</td><td class="num">3</td><td class="num">3</td></tr>
+              <tr><td>통합과학</td><td>과학</td><td class="num">3</td><td class="num">3</td></tr>
+              <tr><td>한국사</td><td>한국사</td><td class="num">3</td><td class="num">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="kv" style="margin-top:12px"><span class="k">전과목 가중평균</span><span class="v">44 ÷ 21 = 2.10등급</span></div>
+        <div class="kv"><span class="k">단순 평균(참고)</span><span class="v">13 ÷ 6 = 2.17등급</span></div>
+        <div class="kv"><span class="k">국영수 기준</span><span class="v">20 ÷ 12 = 1.67등급</span></div>
+        <p class="help mb-0">같은 성적이 전과목 2.10, 국영수 1.67로 갈라집니다. 지원 대학이 어느 교과를 반영하는지에 따라 판단이 달라지는 지점입니다.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">결과 화면 읽는 법</h2>
+      <ul>
+        <li><strong>이수단위 가중평균:</strong> 대학이 실제로 쓰는 값에 가장 가까운 숫자입니다.</li>
+        <li><strong>반영 과목 수·이수단위 합:</strong> 어떤 과목이 계산에 들어갔는지 확인하는 용도입니다. 단위 합이 예상보다 적다면 등급을 입력하지 않은 과목이 있다는 뜻입니다.</li>
+        <li><strong>단순 평균(참고):</strong> 가중평균과 차이가 크다면, 단위수가 큰 과목에서 성적이 치우쳐 있다는 신호입니다.</li>
+        <li><strong>학년·학기별 평균 표:</strong> 어느 학기가 발목을 잡는지 보여 줍니다. 2학년 성적이 낮다면 학년 반영비율이 2학년에 집중된 대학을 피하는 것이 유리합니다.</li>
+      </ul>
+      <div class="note">
+        <strong>주의:</strong> 이 계산기는 석차등급(1~9등급) 기준입니다. 2025년 입학생부터 적용되는 5등급제는 등급 구간이 달라지므로,
+        <a href="../guides/2028-five-grade-system.html">5등급제 안내</a>를 함께 확인하세요. 대학의 반영 방법·진로선택과목 환산은
+        <a href="../guides/naesin-reflection-ratio.html">내신 반영비율 해설</a>에서 다룹니다.
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>성적표의 등급을 그대로 넣으면 되나요?</summary>
+          <p>네. 성적표의 ‘석차등급’을 넣습니다. 성취도(A~E)만 있는 과목은 석차등급이 없으므로 이 계산기에서는 제외하고, 지원 대학의 진로선택과목 반영 방식을 따로 확인하세요.</p>
+        </details>
+        <details>
+          <summary>학기가 바뀌면 입력값을 다시 넣어야 하나요?</summary>
+          <p>입력값은 저장되지 않으므로 새로 입력해야 합니다. 학기마다 성적표를 보며 다시 입력하고, 학년별 평균을 기록해 두면 추이를 관리하기 쉽습니다.</p>
+        </details>
+        <details>
+          <summary>계산 결과가 대학 발표와 다릅니다.</summary>
+          <p>대학은 반영 교과·학년 비율·이수단위·진로선택 처리·소수 처리 방식을 자체 규정으로 적용합니다. 이 계산기는 일반적인 가중평균을 보여 주므로, 최종 값은 모집요강의 산출식으로 확인해야 합니다.</p>
+        </details>
+      </div>
+    </section>
+
     <div class="related">
       <h2>함께 보면 좋은 도구·가이드</h2>
       <ul>
+        <li><a href="mock-record.html">모의고사·수능 성적 기록 플래너 — 내신과 수능을 함께 관리</a></li>
         <li><a href="target-score.html">기말고사 목표점수 역산기 — 이번 학기 내신을 올리는 가장 직접적인 계산</a></li>
         <li><a href="../guides/naesin-grade-calculation.html">내신 등급 계산법 — 이수단위·석차등급·가중평균 완전 정리</a></li>
         <li><a href="../guides/2028-five-grade-system.html">2028학년도 대입 내신 5등급제, 9등급제와 무엇이 달라지나</a></li>
@@ -221,6 +294,7 @@
         <a href="suneung-min.html">수능 최저 체커</a>
         <a href="target-score.html">목표점수 역산기</a>
         <a href="timer.html">D-Day &amp; 타이머</a>
+        <a href="mock-record.html">모의고사 성적 기록</a>
       </div>
       <div>
         <h4>가이드</h4>

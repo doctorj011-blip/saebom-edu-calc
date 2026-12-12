@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모의고사·수능 성적 기록 플래너 — 영역별 등급 추이와 최저 조합 계산 | 새봄 입시계산기</title>
+<meta name="description" content="모의평가·수능 등급을 회차별로 기록하면 영역별 평균과 추이, 최근 회차의 최저 조합(2합·3합) 충족 여부, 목표 등급과의 격차를 자동으로 계산합니다. 회원가입 없이 무료.">
+<meta name="keywords" content="모의고사 성적 기록, 등급 추이, 수능 성적 관리, 3합 6 계산, 최저 조합, 성적 플래너">
+<meta name="author" content="새봄 입시계산기">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calc.saebomstudy.com/tools/mock-record.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="새봄 입시계산기">
+<meta property="og:title" content="모의고사·수능 성적 기록 플래너">
+<meta property="og:description" content="회차별 등급을 기록해 영역별 추이·평균·최저 조합 충족 여부를 한눈에 확인합니다.">
+<meta property="og:url" content="https://calc.saebomstudy.com/tools/mock-record.html">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2658488061916203" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "모의고사·수능 성적 기록 플래너",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko-KR",
+  "url": "https://calc.saebomstudy.com/tools/mock-record.html",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="gpa.html">내신 계산기</a>
+      <a href="suneung-min.html">수능 최저</a>
+      <a href="target-score.html">목표점수 역산</a>
+      <a href="timer.html">D-Day·타이머</a>
+      <a href="mock-record.html">성적 기록</a>
+      <a href="../guides/index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span>모의고사 성적 기록 플래너</nav>
+      <h1>모의고사·수능 성적 기록 플래너</h1>
+      <p>회차별 <strong>국어·수학·영어·탐구 등급</strong>을 입력하면 영역별 평균과 변화, 최근 회차의 <strong>최저 조합(2합·3합)</strong> 충족 여부, 목표 등급과의 격차를 계산합니다. 기록은 브라우저 안에서만 처리됩니다.</p>
+    </div>
+
+    <div class="calc-layout" style="margin-top:22px">
+      <div>
+        <section class="panel">
+          <h2 class="mt-0">1. 회차별 등급 입력</h2>
+          <div class="toolbar">
+            <button class="btn btn-sm btn-primary" id="addRow" type="button">+ 회차 추가</button>
+            <button class="btn btn-sm btn-ghost" id="fillSample" type="button">예시로 채우기</button>
+            <button class="btn btn-sm btn-danger-ghost" id="clearAll" type="button">전체 삭제</button>
+            <span class="spacer"></span>
+            <span class="small muted" id="rowCount">0회차</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="recTable">
+              <thead>
+                <tr>
+                  <th style="min-width:132px">회차</th>
+                  <th style="width:64px">국어</th>
+                  <th style="width:64px">수학</th>
+                  <th style="width:64px">영어</th>
+                  <th style="width:70px">한국사</th>
+                  <th style="width:64px">탐구1</th>
+                  <th style="width:64px">탐구2</th>
+                  <th style="width:40px"><span class="hide">삭제</span></th>
+                </tr>
+              </thead>
+              <tbody id="recBody"></tbody>
+            </table>
+          </div>
+          <p class="help">
+            · 응시하지 않은 영역은 <strong>미응시</strong>로 두세요. 평균과 조합 계산에서 자동으로 제외됩니다.<br>
+            · 등급은 1~9등급(1등급이 가장 좋음)입니다. 2028학년도 수능도 9등급 체제를 유지합니다.<br>
+            · 순서는 자유롭게 입력해도 되며, 가장 아래 회차를 <strong>최근 회차</strong>로 봅니다.
+          </p>
+        </section>
+
+        <section class="panel">
+          <h2 class="mt-0">2. 목표와 최저 기준</h2>
+          <div class="field-row">
+            <div class="field">
+              <label for="target">목표 평균 등급 (국·수·영)</label>
+              <input id="target" type="number" min="1" max="9" step="0.1" value="2.0" style="width:130px">
+            </div>
+            <div class="field">
+              <label for="nSubj">최저 조합 과목 수</label>
+              <select id="nSubj" style="width:120px">
+                <option value="2">2과목</option>
+                <option value="3" selected>3과목</option>
+                <option value="4">4과목</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mSum">등급 합 기준</label>
+              <input id="mSum" type="number" min="2" max="36" step="1" value="6" style="width:120px">
+            </div>
+          </div>
+          <div class="field" style="margin-top:14px">
+            <span class="field-label">자주 쓰는 기준</span>
+            <div class="chips" id="presetChips">
+              <button class="chip active" data-n="3" data-m="6" type="button">3합 6</button>
+              <button class="chip" data-n="3" data-m="7" type="button">3합 7</button>
+              <button class="chip" data-n="2" data-m="4" type="button">2합 4</button>
+              <button class="chip" data-n="2" data-m="5" type="button">2합 5</button>
+            </div>
+            <p class="help">조합은 <strong>국어·수학·영어·탐구1·탐구2</strong> 중에서 계산합니다. 한국사는 대개 별도 요건으로 처리되므로 조합에서 제외하고 따로 표시합니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <div class="result-card" aria-live="polite">
+          <div class="result-label">최근 회차 평균 등급 (국·수·영)</div>
+          <div class="result-big"><span id="recentAvg">-</span><span class="unit">등급</span></div>
+          <div class="result-sub" id="recentSub">회차를 입력하면 자동으로 계산됩니다.</div>
+          <div style="margin-top:14px">
+            <div class="kv"><span class="k">최근 회차 최저 조합</span><span class="v" id="recentBest">-</span></div>
+            <div class="kv"><span class="k">최저 기준 판정</span><span class="v" id="recentVerdict">-</span></div>
+            <div class="kv"><span class="k">목표 대비</span><span class="v" id="goalGap">-</span></div>
+            <div class="kv"><span class="k">기록 회차</span><span class="v" id="recCount">0회</span></div>
+          </div>
+        </div>
+
+        <section class="panel" style="margin-top:18px">
+          <h2 class="mt-0" style="font-size:17px">영역별 평균과 변화</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>영역</th><th class="num">평균</th><th class="num">최근</th><th class="num">변화</th></tr></thead>
+              <tbody id="areaBody"></tbody>
+            </table>
+          </div>
+          <p class="help mb-0">변화는 직전 회차와 최근 회차의 등급 차이입니다. 등급은 숫자가 작을수록 좋으므로 <strong>-0.3</strong>은 개선을 뜻합니다.</p>
+        </section>
+
+        <div class="note small" style="margin-top:16px">
+          <strong>계산식</strong><br>
+          평균 = Σ(영역 등급) ÷ (응시 영역 수)<br>
+          최저 조합 = 국·수·영·탐구 중 상위 n개 등급의 합<br>
+          목표 대비 = 목표 평균 − 최근 평균 (양수면 목표보다 낮음)
+        </div>
+      </div>
+    </div>
+
+    <section class="panel" style="margin-top:18px">
+      <h2 class="mt-0">3. 회차별 상세</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>회차</th><th class="num">국</th><th class="num">수</th><th class="num">영</th><th class="num">한</th><th class="num">탐1</th><th class="num">탐2</th><th class="num">평균</th><th class="num">최저 n합</th><th class="num">판정</th></tr>
+          </thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+      <p class="help mb-0">‘최저 n합’은 위에서 고른 과목 수 기준으로 계산한 상위 n개 등급의 합입니다. 실제 판정은 대학별 탐구 반영 방식(평균·합산·상위 1과목)에 따라 달라질 수 있습니다.</p>
+    </section>
+
+    <section class="section" style="padding-top:26px">
+      <h2 style="font-size:20px">기록을 쌓아야 보이는 것</h2>
+      <p>
+        모의평가는 한 회차의 점수보다 <strong>회차 사이의 변화</strong>가 중요합니다. 6월에 3등급이던 영역이 9월에 2등급이 되었다면, 그 사이에 무엇이 달라졌는지를 확인해야 다음에도 같은 상승을 만들 수 있습니다. 반대로 상승과 하락이 반복된다면 원인은 실력이 아니라 <strong>시험 운영</strong>(시간 배분·문제 선택)에 있을 가능성이 큽니다.
+      </p>
+      <p>
+        이 플래너는 등급만 기록합니다. 원점수와 표준점수까지 함께 보려면 성적표를 따로 보관하세요. 같은 등급이라도 표준점수가 크게 다를 수 있고, 대학이 표준점수를 쓰는 경우에는 그 차이가 총점에 반영됩니다. 세 지표의 관계는 <a href="../guides/percentile-vs-standard-score.html">백분위·표준점수·등급 정리</a>에서 확인할 수 있습니다.
+      </p>
+      <p>
+        목표 평균 등급은 “국·수·영 평균”으로 계산합니다. 대학별 반영 비율이 다르므로, 지원할 대학이 수학에 가중치를 두거나 영어를 감점으로 처리한다면 그 기준으로 다시 계산해 보아야 합니다. 최저 조합은 <a href="../tools/suneung-min.html">수능 최저학력기준 체커</a>에서 탐구 반영 방식을 바꿔 정확히 판정할 수 있습니다.
+      </p>
+
+      <div class="note">
+        <strong>활용 예시:</strong> 6월 모평 국 3·수 4·영 2·탐 3·4 → 최저 3합(상위 3개) = 3+2+3 = 8.
+        9월 모평 국 2·수 3·영 2·탐 3·3 → 2+2+3 = 7. 같은 3합 7 기준에서 6월은 불충족, 9월은 충족입니다.
+        이처럼 회차를 누적하면 <strong>최저 기준을 언제 넘었는지</strong>가 보입니다.
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <h2 style="font-size:20px">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>입력한 성적이 저장되나요?</summary>
+          <p>아니요. 모든 계산은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 페이지를 닫으면 입력값은 사라지므로, 오래 보관하려면 출력하거나 직접 기록해 두세요.</p>
+        </details>
+        <details>
+          <summary>한국사는 왜 조합에서 빠지나요?</summary>
+          <p>한국사는 필수 응시 영역이지만 대부분의 대학이 등급 합이 아니라 ‘응시’ 또는 별도 최소 등급으로 처리합니다. 그래서 조합 계산에서는 제외하고 표에만 남겨 두었습니다.</p>
+        </details>
+        <details>
+          <summary>탐구를 평균으로 반영하는 대학도 있나요?</summary>
+          <p>있습니다. 2과목 평균(반올림·절사), 합산, 상위 1과목 등 방식이 다릅니다. 이 도구의 ‘상위 n개’ 계산은 일반적인 등급 합 기준이며, 정확한 판정은 <a href="suneung-min.html">수능 최저 체커</a>에서 탐구 반영 방식을 선택해 확인하세요.</p>
+        </details>
+        <details>
+          <summary>2028학년도 수능에도 쓸 수 있나요?</summary>
+          <p>네. 2028학년도에도 9등급 체제가 유지되므로 영역별 등급을 그대로 기록할 수 있습니다. 다만 탐구가 통합사회·통합과학 두 과목으로 바뀌므로, 탐구1·탐구2 칸을 두 과목으로 생각하면 됩니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="related">
+      <h2>함께 보면 좋은 도구·가이드</h2>
+      <ul>
+        <li><a href="suneung-min.html">수능 최저학력기준 체커 — 탐구 반영 방식까지 지정해 판정</a></li>
+        <li><a href="../guides/mock-exam-utilization.html">6월·9월 모의평가 100% 활용법</a></li>
+        <li><a href="../guides/suneung-minimum-types.html">수능 최저학력기준, 유형 다섯 가지로 읽기</a></li>
+        <li><a href="../guides/jeongsi-three-group.html">정시 원서 3단계 — 소신·적정·안정과 가·나·다군</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="gpa.html">내신 등급 계산기</a>
+        <a href="suneung-min.html">수능 최저 체커</a>
+        <a href="target-score.html">목표점수 역산기</a>
+        <a href="timer.html">D-Day &amp; 타이머</a>
+        <a href="mock-record.html">모의고사 성적 기록</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="../guides/index.html">전체 가이드</a>
+        <a href="../guides/naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="../guides/suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="../guides/2028-integrated-csat.html">2028 통합형 수능</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/mock-record.js"></script>
+</body>
+</html>
