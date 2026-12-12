@@ -15,9 +15,9 @@
   var COMBO = ["korean", "math", "english", "t1", "t2"]; // 최저 조합 대상(한국사 제외)
 
   function gradeOpts(selected) {
-    var html = '<option value=""' + (selected === "" ? " selected" : "") + ">미응시</option>";
+    var html = '<option value=""' + (selected === "" ? " selected" : "") + ">—</option>";
     for (var g = 1; g <= 9; g++) {
-      html += '<option value="' + g + '"' + (String(g) === selected ? " selected" : "") + ">" + g + "등급</option>";
+      html += '<option value="' + g + '"' + (String(g) === selected ? " selected" : "") + ">" + g + "</option>";
     }
     return html;
   }
