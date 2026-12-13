@@ -29,7 +29,7 @@
       '<td><input class="f-name" type="text" placeholder="예: 2026 9월 모평" value="' +
       String(data.name || "").replace(/"/g, "&quot;") + '"></td>';
     AREAS.forEach(function (a) {
-      cells += '<td class="num"><select class="f-' + a.key + '">' + gradeOpts(data[a.key] == null ? "" : String(data[a.key])) + "</select></td>";
+      cells += '<td class="num"><select class="input-sm f-' + a.key + '">' + gradeOpts(data[a.key] == null ? "" : String(data[a.key])) + "</select></td>";
     });
     cells += '<td class="num"><button class="row-del" type="button" aria-label="행 삭제">✕</button></td>';
     tr.innerHTML = cells;
