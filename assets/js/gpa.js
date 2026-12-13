@@ -245,13 +245,13 @@
     ].forEach(function (d) {
       addRow({ year: d[0], term: d[1], group: d[2], name: d[3], unit: d[4], level: d[5] });
     });
-    calc();
+    applyGradeSystem(gradeSystem);
   });
 
   document.getElementById("clearAll").addEventListener("click", function () {
     body.innerHTML = "";
     for (var i = 0; i < 3; i++) addRow({});
-    calc();
+    applyGradeSystem(gradeSystem);
   });
 
   document.querySelectorAll("#gradeSystemChips .chip").forEach(function (chip) {
