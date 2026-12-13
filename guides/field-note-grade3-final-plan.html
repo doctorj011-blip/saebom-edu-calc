@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학 내신 3등급대, 기말고사 목표점수 역산 설계 사례 3편 | 새봄 입시계산기</title>
+<meta name="description" content="수학 3등급대 학생 세 명의 실제 상담 구조를 일반화해, 기말고사 목표점수를 어떤 순서로 역산하고 어디서 목표를 조정해야 하는지 반영비율별로 정리했습니다.">
+<meta name="keywords" content="수학 내신 3등급, 기말고사 목표점수, 목표점수 역산, 내신 수행평가 반영비율, 수학 내신 올리기">
+<meta name="author" content="새봄 에듀테크 입시 콘텐츠팀">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://calc.saebomstudy.com/guides/field-note-grade3-final-plan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="새봄 입시계산기">
+<meta property="og:title" content="수학 내신 3등급대, 기말고사 목표점수 역산 설계 사례 3편">
+<meta property="og:description" content="수학 3등급대 학생 세 명의 실제 상담 구조를 일반화해, 기말고사 목표점수를 어떤 순서로 역산하고 어디서 목표를 조정해야 하는지 반영비율별로 정리했습니다.">
+<meta property="og:url" content="https://calc.saebomstudy.com/guides/field-note-grade3-final-plan.html">
+<meta property="article:modified_time" content="2026-12-13">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%EC%83%88%3C/text%3E%3C/svg%3E">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2658488061916203" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "수학 내신 3등급대, 기말고사 목표점수 역산 설계 사례 3편",
+  "description": "수학 3등급대 학생 세 명의 실제 상담 구조를 일반화해, 기말고사 목표점수를 어떤 순서로 역산하고 어디서 목표를 조정해야 하는지 반영비율별로 정리했습니다.",
+  "inLanguage": "ko-KR",
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "author": { "@type": "Organization", "name": "새봄 에듀테크 입시 콘텐츠팀" },
+  "publisher": { "@type": "Organization", "name": "새봄 입시계산기" },
+  "mainEntityOfPage": "https://calc.saebomstudy.com/guides/field-note-grade3-final-plan.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">새봄</span>
+      <span class="logo-text">입시계산기<small>수능·내신 유틸 허브</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="siteNav">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="주 메뉴">
+      <a href="../tools/gpa.html">내신 계산기</a>
+      <a href="../tools/suneung-min.html">수능 최저</a>
+      <a href="../tools/target-score.html">목표점수 역산</a>
+      <a href="../tools/timer.html">D-Day·타이머</a>
+      <a href="../tools/mock-record.html">성적 기록</a>
+      <a href="index.html">가이드</a>
+      <a href="../about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap-narrow" style="padding-top:22px">
+    <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>›</span><a href="index.html">가이드</a><span>›</span>현장 노트 · 목표점수 설계</nav>
+    <h1 style="margin-top:14px;font-size:clamp(23px,3.6vw,30px)">수학 내신 3등급대, 기말고사 목표점수 역산 설계 사례 3편</h1>
+    <div class="article-meta">
+      <span class="tag">현장 노트</span>
+      <span>새봄 에듀테크 입시 콘텐츠팀</span>
+      <span>현직 수학 강사 감수</span>
+      <span>최종 검토 2026.12.13</span>
+      <span>읽는 시간 약 9분</span>
+    </div>
+
+    <article class="prose">
+      <div class="toc">
+        <h2>이 글의 순서</h2>
+        <ol>
+          <li><a href="#same">같은 3등급인데 필요한 점수가 다른 이유</a></li>
+          <li><a href="#case-a">사례 A — 수행평가 40% 구조에서 목표를 내려야 했던 경우</a></li>
+          <li><a href="#case-b">사례 B — 기말 40%에서 88.9점이 필요했던 경우</a></li>
+          <li><a href="#case-c">사례 C — 기말 50% 구조에서 과목을 바꾼 판단</a></li>
+          <li><a href="#rounding">역산에서 틀리기 쉬운 두 가지: 올림과 수행 만점</a></li>
+          <li><a href="#checklist">상담 전에 준비할 체크리스트</a></li>
+        </ol>
+      </div>
+
+      <p>
+        “수학이 3등급인데 기말고사에서 몇 점을 받아야 하나요?”라는 질문은 상담에서 가장 자주 나옵니다. 그런데 이 질문에는 정답이 하나로 정해지지 않습니다.
+        같은 3등급이라도 <strong>수행평가 비중, 중간고사 점수, 기말 반영비율, 시험 난이도</strong>가 다르면 필요한 기말 점수는 60점대에서 100점까지 벌어집니다.
+        이 글에서는 상담에서 자주 만나는 세 가지 구조를 일반화해, 목표점수를 어떤 순서로 역산하고 어디서 목표를 조정해야 하는지 정리합니다.
+        학생 이름과 학교는 모두 가상으로 바꾸었고, 숫자 구조만 실제 상담에서 쓰는 형태로 남겼습니다.
+      </p>
+
+      <h2 id="same">1. 같은 3등급인데 필요한 점수가 다른 이유</h2>
+      <p>
+        내신 등급은 원점수가 아니라 <strong>같은 과목을 듣는 학생들 사이의 상대적 위치</strong>로 정해집니다. 그래서 “3등급”이라는 말에는 원점수 정보가 없습니다.
+        시험이 쉬웠던 학교의 3등급은 88점일 수 있고, 어려웠던 학교의 3등급은 68점일 수 있습니다. 기말고사 목표를 세울 때는 등급이 아니라
+        <strong>우리 학교 성적표의 원점수와 과목 평균</strong>을 기준으로 삼아야 합니다.
+      </p>
+      <p>
+        두 번째로 중요한 것은 <strong>이미 확보한 점수</strong>입니다. 중간고사와 수행평가로 얻은 점수가 많을수록 기말에서 필요한 점수는 낮아집니다.
+        반대로 수행평가 비중이 크고 그 점수가 낮다면, 기말고사 100점을 받아도 목표에 닿지 않는 경우가 생깁니다. 이 판단을 하려면
+        <a href="../tools/target-score.html">목표점수 역산기</a>에 반영비율과 확보 점수를 넣어 보는 것이 가장 빠릅니다.
+      </p>
+
+      <h2 id="case-a">2. 사례 A — 수행평가 40% 구조에서 목표를 내려야 했던 경우</h2>
+      <p>
+        중간고사 30%에 78점, 수행평가 40%에 92점, 기말고사 30%인 과목에서 학생은 “90점”을 목표로 잡았습니다. 확보 점수는
+        23.4 + 36.8 = 60.2점이고, 남은 29.8점을 기말 30%로 채우려면 29.8 ÷ 0.3 = 99.333…점이 필요합니다.
+        화면에는 <strong>99.4점</strong>으로 표시됩니다. 99.3점으로 반올림해 적으면 총점이 89.99점이 되어 목표에 0.01점 모자라기 때문입니다.
+      </p>
+      <p>
+        여기서 상담의 결론은 “기말을 99점 이상 받아라”가 아닙니다. 99.4점은 실전에서 사실상 만점을 요구하는 숫자이고, 그 한 과목에 시간을 몰아넣으면
+        다른 과목의 기말 점수가 함께 내려갑니다. 이 학생에게는 <strong>목표를 88점으로 낮추고</strong>(필요 점수 92.7점), 대신 다른 과목에서
+        확보 가능한 점수를 찾는 쪽이 총량에서 유리했습니다. 목표를 낮춘다고 해서 손해가 아니라, 달성 가능한 선을 정하고 남은 시간을 배분하는 판단입니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>목표 총점</th><th class="num">기말 필요 점수</th><th class="num">판단</th></tr></thead>
+          <tbody>
+            <tr><td>90점</td><td class="num">99.4점</td><td class="num">사실상 불가능</td></tr>
+            <tr><td>88점</td><td class="num">92.7점</td><td class="num">상위권 목표, 도전 가능</td></tr>
+            <tr><td>85점</td><td class="num">82.7점</td><td class="num">현실적, 다른 과목과 병행 가능</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="case-b">3. 사례 B — 기말 40%에서 88.9점이 필요했던 경우</h2>
+      <p>
+        중간고사 35%에 82점, 수행평가 25%에 95점, 기말고사 40%인 과목에서 목표를 88점으로 잡았습니다. 확보 점수는 28.7 + 23.75 = 52.45점,
+        남은 35.55점을 40%로 채우려면 88.875점이 필요하고 화면에는 <strong>88.9점</strong>으로 올림되어 나옵니다.
+        이 정도 숫자는 3등급대 학생이 2주 집중으로 노릴 수 있는 범위입니다.
+      </p>
+      <p>
+        이 경우 상담은 “무엇을 버릴지”로 이어집니다. 시험 범위 240쪽을 12일에 나누면 하루 20쪽이지만, 그 20쪽을 모두 처음 보는 문제로 채우면
+        소화가 안 됩니다. 실제로는 <strong>새 문제 60%, 다시 보는 문제 40%</strong>로 나누고, 단원별 배점과 출제 비중을 확인해
+        배점이 작은 단원은 마지막 이틀에 몰아 보는 식으로 조정합니다. 범위를 정하는 방법은
+        <a href="field-note-two-week-scope.html">시험 2주 전 수학 문제집 마무리 범위 정하는 법</a>에서 더 자세히 다룹니다.
+      </p>
+
+      <h2 id="case-c">4. 사례 C — 기말 50% 구조에서 과목을 바꾼 판단</h2>
+      <p>
+        기말고사 비중이 50%인 과목은 기말 1점이 총점 0.5점과 같습니다. 중간고사 20%에 70점, 수행평가 30%에 85점이라면 확보 점수는
+        14 + 25.5 = 39.5점입니다. 목표 80점이면 남은 40.5점을 50%로 채워야 하므로 기말에서 81점이 필요합니다.
+        숫자만 보면 어렵지 않아 보이지만, 이 구조의 진짜 위험은 <strong>기말을 놓치면 회복할 방법이 없다</strong>는 점입니다.
+      </p>
+      <p>
+        그래서 이 학생에게는 반대로 조언했습니다. 다른 과목(기말 30%, 수행 50%)에서 이미 목표를 넘길 가능성이 높다면,
+        그 과목의 남은 시간을 이 과목으로 옮기라는 것입니다. 과목별로 “기말 1점의 가치”가 다르므로, 같은 1시간을 어디에 쓰느냐가
+        총점에서 다른 결과를 만듭니다. 이 판단은 계산기 표의 <strong>기말 1점당 총점 상승</strong> 값을 나란히 놓고 비교하면 바로 보입니다.
+      </p>
+
+      <h2 id="rounding">5. 역산에서 틀리기 쉬운 두 가지: 올림과 수행 만점</h2>
+      <ol>
+        <li><strong>소수 처리:</strong> 필요한 점수 99.333…을 99.3으로 반올림해 적으면 실제로는 목표에 미달합니다. 화면은 항상 소수 첫째 자리에서 올림해
+          표시하므로, 99.4점처럼 <strong>‘이상’</strong>으로 읽어야 합니다.</li>
+        <li><strong>수행평가 만점 환산:</strong> 수행평가 만점이 100점이 아니면(예: 20점 만점) 반드시 100점 만점으로 환산해 넣어야 합니다.
+          20점 만점에 18점은 90점입니다. 환산을 빼먹으면 확보 점수가 실제보다 작게 잡혀 필요 점수가 부풀려집니다.</li>
+      </ol>
+      <p>
+        반영비율 합계가 100%인지도 확인해야 합니다. 학교에 따라 중간·기말·수행의 비율이 100%가 아니라 지필 합계와 수행 합계를 따로 공지하기도 하므로,
+        교과 담당 교사가 안내한 숫자를 그대로 넣는 것이 안전합니다.
+      </p>
+
+      <h2 id="checklist">6. 상담 전에 준비할 체크리스트</h2>
+      <ul>
+        <li>성적표에서 과목별 <strong>중간 원점수, 수행 점수, 반영비율</strong>을 옮겨 적었다.</li>
+        <li>기말고사 <strong>만점과 시험 범위(쪽수·단원)</strong>를 확인했다.</li>
+        <li>역산 결과를 <strong>목표 3단계</strong>(도전·현실·안전)로 각각 계산해 두었다.</li>
+        <li>같은 기간에 몰려 있는 다른 과목의 기말 비중과 비교했다.</li>
+        <li>목표를 낮출 때 무엇을 얻는지(다른 과목 시간 확보)를 문장으로 정리했다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>3등급인데 기말에서 90점을 받으면 2등급이 되나요?</summary>
+          <p>원점수와 등급은 다릅니다. 시험이 쉬우면 90점이 3등급일 수 있고, 어려우면 80점이 2등급일 수 있습니다. 등급 목표는 학교의 과목 평균과
+          이전 시험 등급컷을 참고해야 하며, 이 계산기는 원점수 목표를 관리하는 도구로 쓰는 것이 맞습니다.</p>
+        </details>
+        <details>
+          <summary>수행평가를 이미 다 받았는데 점수를 모릅니다.</summary>
+          <p>과목 담당 교사에게 수행평가 반영 현황을 확인하는 것이 가장 정확합니다. 확인 전에는 수행 점수를 보수적으로(낮게) 잡아 계산해 두고,
+          실제 점수가 나오면 다시 계산하세요. 보수적으로 잡으면 목표 달성 가능성이 과대평가되지 않습니다.</p>
+        </details>
+        <details>
+          <summary>기말 반영비율이 0%인 과목도 있나요?</summary>
+          <p>학교·과목에 따라 지필 없이 수행만으로 평가하는 과목이 있습니다. 이 경우 계산기는 기말 반영비율 0%를 안내하고 계산을 멈춥니다.
+          대신 수행평가 잔여 과제가 있는지 확인하세요.</p>
+        </details>
+      </div>
+
+      <div class="note" style="margin-top:30px" id="review-source">
+        <strong>검수와 출처:</strong><br>
+        이 글은 <strong>새봄 에듀테크 입시 콘텐츠팀</strong>이 정리하고, 입시 상담과 내신 지도 경력이 있는 <strong>현직 수학 강사가 감수</strong>했습니다.
+        최종 검토일은 2026년 12월 13일이며, 제도·평가 방식·수치는 아래 공식 자료를 기준으로 확인했습니다.
+        대학별 반영 기준과 모집요강 수치는 지원할 대학 입학처의 최신 자료를 따릅니다.
+        <div class="small muted" style="margin-top:8px">
+          공식 출처:
+          <a href="https://www.moe.go.kr/" target="_blank" rel="noopener">교육부</a> ·
+          <a href="https://www.kice.re.kr/" target="_blank" rel="noopener">한국교육과정평가원</a> ·
+          <a href="https://www.hscredit.kr/about/grade" target="_blank" rel="noopener">고교학점제 종합포털 — 성적 산출·기록·제공</a> ·
+          <a href="https://www.adiga.kr/" target="_blank" rel="noopener">대입정보포털 ‘어디가’</a> ·
+          <a href="https://www.kcue.or.kr/" target="_blank" rel="noopener">한국대학교육협의회</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="related">
+      <h2>이어서 읽으면 좋은 글</h2>
+      <ul>
+        <li><a href="../tools/target-score.html">기말고사 목표점수 역산기 — 반영비율만 넣으면 필요 점수가 바로 나옵니다</a></li>
+        <li><a href="exam-score-backward.html">중간·기말 반영비율로 목표점수 역산하는 방법 — 공식과 원리</a></li>
+        <li><a href="performance-assessment.html">수행평가 만점 관리법 — 수행 1점이 기말 몇 점인지 계산하기</a></li>
+        <li><a href="../tools/gpa.html">내신 등급 평균 계산기 — 기말 성적이 등급에 미치는 영향 확인</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">새봄 입시계산기</div>
+        <p>수능·내신 계산기와 입시 가이드를 무료로 제공하는 교육 정보 사이트입니다. 회원가입 없이 모든 도구를 사용할 수 있습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <a href="../tools/gpa.html">내신 등급 계산기</a>
+        <a href="../tools/suneung-min.html">수능 최저 체커</a>
+        <a href="../tools/target-score.html">목표점수 역산기</a>
+        <a href="../tools/timer.html">D-Day &amp; 타이머</a>
+        <a href="../tools/mock-record.html">모의고사 성적 기록</a>
+      </div>
+      <div>
+        <h4>가이드</h4>
+        <a href="index.html">전체 가이드</a>
+        <a href="naesin-grade-calculation.html">내신 등급 계산법</a>
+        <a href="suneung-minimum-sum.html">수능 최저 ‘합’ 계산법</a>
+        <a href="2028-integrated-csat.html">2028 통합형 수능</a>
+      </div>
+      <div>
+        <h4>사이트</h4>
+        <a href="../about.html">사이트 소개</a>
+        <a href="../contact.html">문의하기</a>
+        <a href="../privacy.html">개인정보처리방침</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="https://saebomstudy.com/">운영 사이트 홈 (saebomstudy.com)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 새봄 입시계산기. All rights reserved.</span>
+      <span>문의: contact@saebomstudy.com</span>
+    </div>
+    <p class="small" style="margin-top:10px">본 사이트의 계산 결과와 가이드는 참고용이며, 대학별 전형 기준은 반드시 해당 대학 입학처의 모집요강을 확인하세요.</p>
+    <p class="small" style="margin-top:4px">검수: 새봄 에듀테크 입시 콘텐츠팀(현직 수학 강사 감수) · 최종 검토일 2026-12-13 · 공식 출처: 교육부 · 한국교육과정평가원 · 고교학점제 종합포털 · 대입정보포털 ‘어디가’</p>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

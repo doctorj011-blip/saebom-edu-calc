@@ -281,12 +281,14 @@ table.data-table td.num input, table.data-table td.num select { text-align: cent
 
 /* ---------- 광고 슬롯 안내 ---------- */
 .ad-slot {
-  margin: 26px 0; min-height: 100px; border-radius: var(--radius);
-  background: #fff; border: 1px dashed #dbe3ee;
-  display: flex; align-items: center; justify-content: center;
-  color: #94a3b8; font-size: 12.5px;
+  /* 승인 전에는 슬롯을 비워 둔다. 빈 슬롯이 큰 상자로 남지 않도록 여백만 두고,
+     광고가 채워지면 광고 높이만큼 자동으로 늘어난다. */
+  margin: 24px 0;
+  border-radius: var(--radius);
+  overflow: hidden;
 }
-.ad-slot::before { content: "광고"; letter-spacing: .2em; }
+.ad-slot:empty { display: none; }
+.ad-slot ins { display: block; width: 100%; }
 
 /* ---------- 가이드 본문 ---------- */
 .prose { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 34px 40px; box-shadow: var(--shadow-sm); }

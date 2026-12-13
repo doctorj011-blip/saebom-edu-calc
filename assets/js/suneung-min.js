@@ -47,16 +47,20 @@
     var engMode = document.getElementById("engMode").value;
 
     // 탐구 반영 값
+    // 평균(반올림·절사)·합산 방식은 2과목을 모두 입력해야 한 영역 값이 나온다.
+    // 한 과목만 입력된 상태를 그 과목 등급으로 대신 쓰면 실제보다 유리하게(또는 불리하게) 판정되므로,
+    // 두 칸 중 하나라도 비어 있으면 탐구를 계산 대상에서 제외한다. (상위 1과목 방식은 예외)
+    var tamguModeLabel = { avg_round: "탐구 2과목 평균(반올림)", avg_floor: "탐구 2과목 평균(절사)", sum: "탐구 2과목 합산", best: "탐구 2과목 중 상위 1과목" }[tamguMode] || "탐구";
+    var tamguNeedsBoth = tamguMode === "sum" || tamguMode === "avg_round" || tamguMode === "avg_floor";
+    var tamguIncomplete = tamguNeedsBoth && !(t1 != null && t2 != null) && (t1 != null || t2 != null);
     var tamguValue = null, tamguLabel = "";
     if (t1 != null && t2 != null) {
       if (tamguMode === "sum") { tamguValue = t1 + t2; tamguLabel = "탐구 " + t1 + "+" + t2 + " 합산"; }
       else if (tamguMode === "avg_floor") { tamguValue = Math.floor((t1 + t2) / 2); tamguLabel = "탐구 평균 절사"; }
       else if (tamguMode === "best") { tamguValue = Math.min(t1, t2); tamguLabel = "탐구 상위 1과목"; }
       else { tamguValue = Math.round((t1 + t2) / 2); tamguLabel = "탐구 평균 반올림"; }
-    } else if (t1 != null) {
-      tamguValue = t1; tamguLabel = "탐구 1과목";
-    } else if (t2 != null) {
-      tamguValue = t2; tamguLabel = "탐구 1과목";
+    } else if (tamguMode === "best" && (t1 != null || t2 != null)) {
+      tamguValue = t1 != null ? t1 : t2; tamguLabel = "탐구 1과목(상위 1과목 기준)";
     }
 
     var candidates = [];
@@ -70,7 +74,7 @@
     areaRows.push({ name: "국어", grade: korean, applied: korean == null ? null : korean });
     areaRows.push({ name: "수학", grade: math, applied: math == null ? null : math });
     areaRows.push({ name: "영어", grade: english, applied: english == null ? null : (engMode === "include" ? english : "제외") });
-    areaRows.push({ name: "탐구", grade: t1 == null && t2 == null ? null : [t1, t2].filter(function (x) { return x != null; }).join("·"), applied: tamguValue == null ? null : tamguValue });
+    areaRows.push({ name: "탐구", grade: t1 == null && t2 == null ? null : [t1, t2].filter(function (x) { return x != null; }).join("·"), applied: tamguValue == null ? (tamguIncomplete ? "제외" : null) : tamguValue });
     areaRows.push({ name: "한국사", grade: history, applied: history == null ? "미응시" : "별도 요건" });
 
     var body = document.getElementById("areaBody");
@@ -78,7 +82,23 @@
       return "<tr><td>" + r.name + "</td><td class='num'>" + (r.grade == null ? "-" : r.grade) +
         "</td><td class='num'>" + (r.applied == null ? "-" : r.applied) + "</td></tr>";
     }).join("") +
-      "<tr><td colspan='3' class='small muted'>" + (tamguLabel ? "탐구 반영: " + tamguLabel : "탐구 미선택") + "</td></tr>";
+      "<tr><td colspan='3' class='small muted'>" + (tamguLabel ? "탐구 반영: " + tamguLabel : (tamguIncomplete ? "탐구 반영: 입력 부족으로 제외" : "탐구 미선택")) + "</td></tr>";
+
+    // 탐구 입력 부족 안내
+    var tNote = document.getElementById("tamguNote");
+    if (tNote) {
+      if (tamguIncomplete) {
+        tNote.innerHTML = "<strong>탐구 2과목 반영 기준에서는 탐구1·탐구2를 모두 입력해야 반영됩니다.</strong> " +
+          "지금은 한 과목만 입력되어 탐구 영역을 계산에서 제외했습니다. 선택한 방식은 ‘" + tamguModeLabel + "’입니다." +
+          (tamguMode === "best" ? "" : " 두 과목을 모두 입력하거나, 대학이 ‘상위 1과목’을 반영한다면 탐구 반영 방식을 바꿔 보세요.");
+        tNote.style.color = "var(--warn)";
+      } else if (tamguMode === "best" && (t1 == null || t2 == null)) {
+        tNote.textContent = "‘상위 1과목’ 기준이라 입력된 1과목으로 계산했습니다. 2과목을 모두 입력하면 더 좋은 쪽이 자동 반영됩니다.";
+        tNote.style.color = "";
+      } else {
+        tNote.textContent = "";
+      }
+    }
 
     // 한국사 안내
     var hNote = document.getElementById("historyNote");
@@ -107,7 +127,8 @@
       verdictBig.textContent = "판정 불가";
       verdictBig.style.color = "var(--warn)";
       verdictBox.innerHTML = "<div class='verdict warn'><span class='big'>과목 수 부족</span><p>" + n + "과목 기준인데 반영 가능한 영역이 " +
-        candidates.length + "개뿐입니다. 영어 포함 여부나 응시 영역을 확인하세요.</p></div>";
+        candidates.length + "개뿐입니다. 영어 포함 여부·응시 영역을 확인하세요." +
+        (tamguIncomplete ? " 탐구 2과목 반영 기준에서는 탐구1·탐구2를 모두 입력해야 탐구가 반영됩니다." : "") + "</p></div>";
       bestSumEl.textContent = "-";
       marginEl.textContent = "-";
       document.getElementById("comboBody").innerHTML = "<tr><td colspan='3' class='muted small'>조합을 만들 수 없습니다.</td></tr>";

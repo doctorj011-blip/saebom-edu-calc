@@ -41,6 +41,12 @@
     var need = perPoint > 0 ? (target - secured) / perPoint : Infinity;
     var needScaled = need / 100 * finMax; // 기말 만점이 100이 아닐 때
 
+    // 소수 첫째 자리 기준 올림. 99.333…을 99.3으로 반올림해 표시하면 그 점수로는 목표에 미달한다.
+    function ceil1(v) {
+      if (!isFinite(v)) return v;
+      return Math.ceil(v * 10 - 1e-9) / 10;
+    }
+
     var big = el("needScore");
     var sub = el("needSub");
     var unitEl = document.querySelector(".result-big .unit");
@@ -58,7 +64,7 @@
       if (unitEl) unitEl.style.display = "none";
       big.style.fontSize = "34px";
       big.style.color = "var(--danger)";
-      sub.innerHTML = "기말에서 <strong>" + fmt(Math.min(need, 999), 1) + "점</strong>이 필요해 100점으로도 목표에 닿지 않습니다. 최대 달성 가능 총점은 " +
+      sub.innerHTML = "기말에서 <strong>" + fmt(Math.min(ceil1(need), 999), 1) + "점</strong>이 필요해 100점으로도 목표에 닿지 않습니다. 최대 달성 가능 총점은 " +
         fmt(secured + fw, 1) + "점입니다.";
     } else if (need <= 0) {
       big.textContent = "0";
@@ -67,11 +73,12 @@
       big.style.color = "var(--ok)";
       sub.innerHTML = "기말 0점이어도 목표 " + fmt(target, 1) + "점을 넘습니다. 이미 확보한 점수가 충분합니다.";
     } else {
-      big.textContent = fmt(need, 1);
+      big.textContent = fmt(ceil1(need), 1);
       if (unitEl) unitEl.style.display = "";
       big.style.fontSize = "";
       big.style.color = "var(--navy)";
-      sub.innerHTML = "100점 만점 기준입니다." + (finMax !== 100 ? " 기말 만점 " + finMax + "점 기준으로는 <strong>" + fmt(needScaled, 1) + "점</strong>입니다." : "");
+      sub.innerHTML = "100점 만점 기준이며, 소수 첫째 자리에서 <strong>올림</strong>한 값입니다(반올림하면 목표에 미달할 수 있습니다)." +
+        (finMax !== 100 ? " 기말 만점 " + finMax + "점 기준으로는 <strong>" + fmt(ceil1(needScaled), 1) + "점</strong>입니다." : "");
     }
 
     // 목표별 표
@@ -86,7 +93,7 @@
       else if (n > 100) { status = "불가능"; cls = "badge-fail"; }
       else if (n > 90) { status = "매우 어려움"; cls = "badge-warn"; }
       else { status = "가능"; cls = "badge-ok"; }
-      var cell = t <= secured ? "0점" : (n > 100 ? "100점 초과" : fmt(n, 1) + "점");
+      var cell = t <= secured ? "0점" : (n > 100 ? "100점 초과" : fmt(ceil1(n), 1) + "점");
       return "<tr" + (t === target ? " style='background:#f8fbff'" : "") + "><td>" + t + "점" + (t === target ? " <span class='small muted'>(목표)</span>" : "") +
         "</td><td class='num'>" + cell + "</td><td class='num'><span class='badge " + cls + "'>" + status + "</span></td></tr>";
     }).join("");
