@@ -58,7 +58,7 @@ saebom-edu-calc/
     ├── exam-time-management.html         # 수능 시간 배분
     ├── exam-two-week-plan.html           # 시험 2주 전 대비표
     ├── csat-day-routine.html             # 수능 당일 루틴
-    ├── mock-exam-utilization.html        # 6·9월 모평 활용법
+    ├── mock-exam-utilization.html        # 6·8월 모평 활용법
     ├── math-error-note.html              # 수학 오답노트
     ├── math-study-routine.html           # 수학 3단계 학습법
     ├── spaced-repetition.html            # 복습 주기 설계

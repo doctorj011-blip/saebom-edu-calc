@@ -4,6 +4,9 @@
 
   var el = function (id) { return document.getElementById(id); };
   var inputs = ["midWeight", "midScore", "perfWeight", "perfScore", "finWeight", "targetScore", "finMax"];
+  // 부동소수점 오차 허용치. 75.6*0.3 + 89.6*0.45 = 62.99999999999999 처럼
+  // 경계값이 아주 작게 어긋나 '불가능'으로 잘못 판정되는 것을 막는다.
+  var EPS = 1e-9;
 
   function num(id) {
     var v = parseFloat(el(id).value);
@@ -59,14 +62,14 @@
       return;
     }
 
-    if (need > 100) {
+    if (need > 100 + EPS) {
       big.textContent = "불가능";
       if (unitEl) unitEl.style.display = "none";
       big.style.fontSize = "34px";
       big.style.color = "var(--danger)";
       sub.innerHTML = "기말에서 <strong>" + fmt(Math.min(ceil1(need), 999), 1) + "점</strong>이 필요해 100점으로도 목표에 닿지 않습니다. 최대 달성 가능 총점은 " +
         fmt(secured + fw, 1) + "점입니다.";
-    } else if (need <= 0) {
+    } else if (need <= EPS) {
       big.textContent = "0";
       if (unitEl) unitEl.style.display = "";
       big.style.fontSize = "";
@@ -89,11 +92,11 @@
     el("targetTable").innerHTML = targets.map(function (t) {
       var n = (t - secured) / perPoint;
       var status, cls;
-      if (t <= secured) { status = "이미 달성"; cls = "badge-ok"; n = 0; }
-      else if (n > 100) { status = "불가능"; cls = "badge-fail"; }
-      else if (n > 90) { status = "매우 어려움"; cls = "badge-warn"; }
+      if (t <= secured + EPS) { status = "이미 달성"; cls = "badge-ok"; n = 0; }
+      else if (n > 100 + EPS) { status = "불가능"; cls = "badge-fail"; }
+      else if (n > 90 + EPS) { status = "매우 어려움"; cls = "badge-warn"; }
       else { status = "가능"; cls = "badge-ok"; }
-      var cell = t <= secured ? "0점" : (n > 100 ? "100점 초과" : fmt(ceil1(n), 1) + "점");
+      var cell = t <= secured + EPS ? "0점" : (n > 100 + EPS ? "100점 초과" : fmt(ceil1(n), 1) + "점");
       return "<tr" + (t === target ? " style='background:#f8fbff'" : "") + "><td>" + t + "점" + (t === target ? " <span class='small muted'>(목표)</span>" : "") +
         "</td><td class='num'>" + cell + "</td><td class='num'><span class='badge " + cls + "'>" + status + "</span></td></tr>";
     }).join("");

@@ -7,6 +7,9 @@
   var filter = "all";
   var ratioMode = "1:1:1";
   var custom = [1, 1, 1];
+  // 석차등급 체계: "5"(2022 개정, 2025년 입학생~) 또는 "9"(2015 개정, 2024년 이전 입학생)
+  var gradeSystem = "5";
+  var maxLevel = 5;
 
   var GROUPS = {
     korean: "국어", math: "수학", english: "영어", social: "사회",
@@ -20,6 +23,12 @@
 
   function opt(value, label, selected) {
     return '<option value="' + value + '"' + (selected ? " selected" : "") + ">" + label + "</option>";
+  }
+
+  function levelOptions(selected) {
+    var html = opt("", "선택", selected === "");
+    for (var l = 1; l <= maxLevel; l++) html += opt(l, l + "등급", String(l) === selected);
+    return html;
   }
 
   function addRow(data) {
@@ -42,8 +51,7 @@
     Object.keys(GROUPS).forEach(function (g) {
       groupOpts += opt(g, GROUPS[g], g === group);
     });
-    levelOpts = opt("", "선택", level === "");
-    for (var l = 1; l <= 9; l++) levelOpts += opt(l, l + "등급", String(l) === level);
+    levelOpts = levelOptions(level);
 
     tr.innerHTML =
       '<td class="num"><select class="f-year">' + yearOpts + "</select></td>" +
@@ -65,7 +73,7 @@
       var name = tr.querySelector(".f-name").value.trim();
       var unit = parseFloat(tr.querySelector(".f-unit").value);
       var level = parseInt(tr.querySelector(".f-level").value, 10);
-      var valid = unit > 0 && level >= 1 && level <= 9 && FILTERS[filter].indexOf(group) >= 0;
+      var valid = unit > 0 && level >= 1 && level <= maxLevel && FILTERS[filter].indexOf(group) >= 0;
       rows.push({ year: year, term: term, group: group, name: name, unit: unit, level: level, valid: valid });
     });
     return rows;
@@ -161,9 +169,54 @@
     tb.innerHTML = html || "<tr><td colspan='4' class='muted small'>데이터 없음</td></tr>";
   }
 
+  // 석차등급 체계를 바꾸면 모든 행의 등급 선택지를 다시 만든다.
+  // 5등급제에서 6~9등급으로 입력돼 있던 값은 5등급으로 조정하고 몇 개가 조정됐는지 알린다.
+  function applyGradeSystem(sys) {
+    gradeSystem = sys === "9" ? "9" : "5";
+    maxLevel = gradeSystem === "9" ? 9 : 5;
+    var clamped = 0;
+    Array.prototype.forEach.call(body.querySelectorAll("tr"), function (tr) {
+      var sel = tr.querySelector(".f-level");
+      if (!sel) return;
+      var cur = sel.value;
+      var keep = cur === "" ? "" : String(Math.min(parseInt(cur, 10) || 1, maxLevel));
+      if (cur !== "" && keep !== cur) clamped++;
+      sel.innerHTML = levelOptions(keep);
+    });
+    var note = document.getElementById("gradeSystemNote");
+    if (note) {
+      if (clamped > 0) {
+        note.innerHTML = "<strong style='color:var(--danger)'>" + clamped + "개 과목의 등급이 " + maxLevel + "등급으로 조정되었습니다.</strong> " +
+          (maxLevel === 5 ? "5등급제에서는 6~9등급이 없습니다. 성적표의 등급을 다시 확인하세요." : "9등급제에서는 1~9등급을 입력할 수 있습니다.");
+      } else {
+        note.textContent = maxLevel === 5
+          ? "2022 개정 교육과정(2025년 입학생~)은 1~5등급입니다. 2024년 이전 입학생의 성적표를 계산할 때는 9등급제를 고르세요."
+          : "2015 개정 교육과정(2024년 이전 입학생)은 1~9등급입니다. 2025년 입학생부터는 5등급제를 고르세요.";
+      }
+    }
+    calc();
+  }
+
   // 이벤트
   body.addEventListener("input", calc);
-  body.addEventListener("change", calc);
+  // 학년과 학기를 서로 맞춘다. 학기에서 ‘2-1’을 고르면 학년이 2학년으로, 학년을 바꾸면 같은 학기의 학기값으로 바뀝니다.
+  body.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "SELECT") {
+      var tr = t.closest("tr");
+      if (tr && t.classList.contains("f-term")) {
+        var ySel = tr.querySelector(".f-year");
+        var y = t.value.split("-")[0];
+        if (ySel && ySel.value !== y) ySel.value = y;
+      } else if (tr && t.classList.contains("f-year")) {
+        var tSel = tr.querySelector(".f-term");
+        var sem = tSel && tSel.value.indexOf("-") > 0 ? tSel.value.split("-")[1] : "1";
+        var next = t.value + "-" + sem;
+        if (tSel && tSel.value !== next) tSel.value = next;
+      }
+    }
+    calc();
+  });
   body.addEventListener("click", function (e) {
     if (e.target && e.target.classList.contains("row-del")) {
       var tr = e.target.closest("tr");
@@ -182,7 +235,7 @@
     [
       [1, "1-1", "korean", "국어", 3, 2], [1, "1-1", "math", "수학", 4, 3], [1, "1-1", "english", "영어", 3, 2],
       [1, "1-1", "social", "통합사회", 3, 4], [1, "1-1", "science", "통합과학", 3, 3], [1, "1-1", "history", "한국사", 3, 3],
-      [1, "1-1", "other", "음악", 2, 1],
+      [1, "1-1", "other", "기술·가정", 2, 2],
       [1, "1-2", "korean", "문학", 3, 2], [1, "1-2", "math", "수학Ⅱ", 4, 2], [1, "1-2", "english", "영어Ⅰ", 3, 3],
       [1, "1-2", "social", "한국지리", 3, 3], [1, "1-2", "science", "생명과학Ⅰ", 3, 3],
       [2, "2-1", "korean", "독서", 3, 2], [2, "2-1", "math", "미적분", 4, 3], [2, "2-1", "english", "영어Ⅱ", 3, 2],
@@ -199,6 +252,14 @@
     body.innerHTML = "";
     for (var i = 0; i < 3; i++) addRow({});
     calc();
+  });
+
+  document.querySelectorAll("#gradeSystemChips .chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      document.querySelectorAll("#gradeSystemChips .chip").forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      applyGradeSystem(chip.getAttribute("data-grade-system"));
+    });
   });
 
   document.querySelectorAll("#filterChips .chip").forEach(function (chip) {
@@ -238,5 +299,5 @@
 
   // 초기 상태
   for (var i = 0; i < 3; i++) addRow({});
-  calc();
+  applyGradeSystem(gradeSystem);
 })();
